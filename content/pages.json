@@ -164,7 +164,7 @@
       "socialImageAlt": "Astera logo with the tagline “Build beyond the stars” on a starry background",
       "lastContentModified": "2026-11-30",
       "lastVerified": "2026-11-30",
-      "verifiedVersion": "1.5.5 and develop@0ead0637",
+      "verifiedVersion": "1.5.6",
       "evidence": [
         {
           "url": "https://astera.run/guide.html",
@@ -172,8 +172,8 @@
           "checkedAt": "2026-11-25"
         },
         {
-          "url": "https://github.com/parsingk/Astera/compare/v1.5.5...0ead06373b6134f65573bdd085ac1f5b747ec2d7",
-          "claim": "Development preview covers workspace changes, diagnostics and review, Plugin API 2, and ACP workers",
+          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.6",
+          "claim": "Astera 1.5.6 publicly releases the workspace changes, diagnostics and review, Plugin API 2, and ACP workers",
           "checkedAt": "2026-11-30"
         }
       ]
@@ -935,7 +935,7 @@
       "socialImageAlt": "별이 빛나는 배경 위의 Astera 로고와 “Build beyond the stars” 문구",
       "lastContentModified": "2026-11-30",
       "lastVerified": "2026-11-30",
-      "verifiedVersion": "1.5.5 and develop@0ead0637",
+      "verifiedVersion": "1.5.6",
       "evidence": [
         {
           "url": "https://astera.run/guide.html",
@@ -943,8 +943,8 @@
           "checkedAt": "2026-11-25"
         },
         {
-          "url": "https://github.com/parsingk/Astera/compare/v1.5.5...0ead06373b6134f65573bdd085ac1f5b747ec2d7",
-          "claim": "Development preview covers workspace changes, diagnostics and review, Plugin API 2, and ACP workers",
+          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.6",
+          "claim": "Astera 1.5.6 publicly releases the workspace changes, diagnostics and review, Plugin API 2, and ACP workers",
           "checkedAt": "2026-11-30"
         }
       ]

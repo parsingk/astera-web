@@ -244,6 +244,7 @@ h3 { font-size: 26px; line-height: 1.23; letter-spacing: -.9px; }
 .workspace-section { border-bottom: 1px solid var(--line); }
 .workspace-heading { text-align: center; }
 .workspace-heading > p:last-child { color: var(--muted); font-size: 14px; margin-top: 19px; }
+.workspace-heading > p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .workspace-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 58px; margin-top: 55px; }
 .workspace-features article > .icon { color: var(--accent); width: 25px; height: 25px; }
 .workspace-features h3 { font-size: 17px; letter-spacing: -.5px; margin-top: 18px; }

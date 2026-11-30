@@ -108,7 +108,7 @@
           <a href="#kubernetes" lang="en">Kubernetes</a>
           <a href="#creative-hub" lang="en">Creative Hub</a>
           <a href="#preferences" data-i18n="guide.common.30">Settings &amp; updates</a>
-          <a href="#development-preview" data-i18n="preview.label">Development preview</a>
+          <a href="#development-preview" data-i18n="preview.title">New in Astera 1.5.6</a>
           <a href="#faq" data-i18n="guide.common.32">Questions &amp; shortcuts</a>
         </nav>
       </details>
@@ -152,7 +152,7 @@
           <a href="#creative-hub"><span data-i18n="guide.creative.find">Choose a Higgsfield account for creative work</span><span lang="en">Creative Hub <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#host"><span data-i18n="guide.host.find">Return to live sessions after an app restart</span><span>Astera Host <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#how-it-works"><span data-i18n="guide.overview.53">Understand what changed and why</span><span>How It Works <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
-          <a href="#development-preview"><span data-i18n="preview.title">What’s new after 1.5.5</span><span data-i18n="preview.label">Development preview</span></a>
+          <a href="#development-preview"><span data-i18n="preview.title">New in Astera 1.5.6</span><span data-i18n="preview.label">Public release</span></a>
         </div>
       </section>
 
@@ -719,11 +719,11 @@ astera higgsfield use --account ACCOUNT_ID</code></pre>
       </section>
 
       <section class="guide-section" id="development-preview" aria-labelledby="preview-title">
-        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">What’s new after 1.5.5</h2></div>
-        <p class="guide-note" data-i18n="preview.status">These features are on the development branch. The latest public installer is Astera 1.5.5.</p>
+        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">New in Astera 1.5.6</h2></div>
+        <p class="guide-note" data-i18n="preview.status">Get the Astera 1.5.6 installer from <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.6" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
         <h3 class="cli-step-title" id="preview-workspace" data-i18n="guide.preview.workspace-title">Find files, keep your layout, and share context</h3>
         <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.preview.palette-title">Command palette and project search</h4><p data-i18n="guide.preview.palette">Open the command palette with <strong>Ctrl/Cmd + Shift + P</strong>. Use <strong>Ctrl/Cmd + P</strong> to open a file by name, or <strong>Ctrl/Cmd + Shift + F</strong> to search file contents and jump to a matching line. In the palette, <code>&gt;</code> switches to commands and <code>%</code> switches to contents. With a terminal focused, <strong>Ctrl + P</strong> goes to the shell. Content search skips binaries, credential files, and files over 1 MB. A project-root <code>.ignore</code> can exclude more files.</p></article>
+          <article><h4 data-i18n="guide.preview.palette-title">Command palette and project search</h4><p data-i18n="guide.preview.palette">Open the command palette from the title bar search box or with <strong>Ctrl/Cmd + Shift + P</strong>. Use <strong>Ctrl/Cmd + P</strong> to open a file by name, or <strong>Ctrl/Cmd + Shift + F</strong> to search file contents and jump to a matching line. In the palette, <code>&gt;</code> switches to commands and <code>%</code> switches to contents. With a terminal focused, <strong>Ctrl + P</strong> goes to the shell. Content search skips binaries, credential files, and files over 1 MB. A project-root <code>.ignore</code> can exclude more files.</p></article>
           <article><h4 data-i18n="guide.preview.layout-title">Saved layouts</h4><p data-i18n="guide.preview.layout">Choose Coding, Agent Review, Multi-agent, or DevOps from the palette, or save a named preset. Astera restores pane splits, tabs, and panels when it reopens. A session tab returns while its session is still running, and browser and cluster tabs load when opened. Turn off layout memory in <strong>Settings → General</strong>.</p></article>
           <article><h4 data-i18n="guide.preview.context-title">Send context to an agent</h4><p data-i18n="guide.preview.context">Preview an editor selection or Run log before adding it to a session’s input, and send it when ready. Astera masks values that look like secrets and excludes credential files. In a Job diff, use a hunk to start a repair Job draft.</p></article>
         </div>
@@ -735,11 +735,11 @@ astera higgsfield use --account ACCOUNT_ID</code></pre>
         </div>
         <h3 class="cli-step-title" id="preview-extensions" data-i18n="guide.preview.extensions-title">Extend the workspace and Jobs</h3>
         <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.preview.plugins-title">Plugin API 2</h4><p data-i18n="guide.preview.plugins">Plugins can open sandboxed panel tabs and sidebar views, add commands to the palette and status bar items, and offer color themes. Use the <strong>Inspector</strong> in plugin settings to see calls, refusals, and recent records. Authors can validate, test, and package plugins with the CLI.</p></article>
+          <article><h4 data-i18n="guide.preview.plugins-title">Plugin API 2</h4><p data-i18n="guide.preview.plugins">Plugins can open sandboxed panel tabs and sidebar views, add commands to the palette and status bar items, and offer color themes. Open a plugin’s <strong>Details</strong> in <strong>Settings → Plugins</strong> to see its permissions, calls, and recent records. Authors can validate, test, and package plugins with the CLI.</p></article>
           <article><h4 data-i18n="guide.preview.catalog-title">Signed catalogs and Safe Mode</h4><p data-i18n="guide.preview.catalog">In <strong>Settings → Plugins → Catalog</strong>, configure a catalog and a public signing key you trust. Astera verifies the index and package, asks for approval to install, and disables a catalog install if its version is revoked. <strong>Safe Mode</strong> pauses all plugins and their UI until you turn it off.</p></article>
           <article id="preview-acp-workers"><h4 data-i18n="guide.preview.acp-title">External ACP workers</h4><p data-i18n="guide.preview.acp">Register an Agent Client Protocol (ACP) agent such as OpenCode under <strong>Settings → Agents → Reviewers</strong>, then select it in the new Task form’s <strong>External agent</strong> field. The agent works in the Run folder, outside Astera’s sandbox, in Runs that Astera or you dispatch. Answer permission prompts in the Run detail when enabled. Configured checks and reviews run as usual. When a failure would trigger automatic repair, Astera asks you how to proceed.</p></article>
         </div>
-        <p data-i18n="guide.preview.source"><a href="https://github.com/parsingk/Astera/compare/v1.5.5...0ead06373b6134f65573bdd085ac1f5b747ec2d7" target="_blank" rel="noopener noreferrer">View the development changes since v1.5.5 on GitHub</a>.</p>
+        <p data-i18n="guide.preview.source">See the <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.6" target="_blank" rel="noopener noreferrer">Astera 1.5.6 release notes</a> for the full list of features and fixes.</p>
       </section>
 
       <section class="guide-section" id="faq" aria-labelledby="questions-title">

@@ -108,7 +108,7 @@
           <a href="#kubernetes" lang="en">Kubernetes</a>
           <a href="#creative-hub" lang="en">Creative Hub</a>
           <a href="#preferences" data-i18n="guide.common.30">설정과 업데이트</a>
-          <a href="#development-preview" data-i18n="preview.label">개발 미리보기</a>
+          <a href="#development-preview" data-i18n="preview.title">Astera 1.5.6의 새 기능</a>
           <a href="#faq" data-i18n="guide.common.32">질문과 단축키</a>
         </nav>
       </details>
@@ -152,7 +152,7 @@
           <a href="#creative-hub"><span data-i18n="guide.creative.find">창작 작업에 사용할 Higgsfield 계정 고르기</span><span lang="en">Creative Hub <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#host"><span data-i18n="guide.host.find">앱을 다시 열어 실행 중인 세션에 돌아오기</span><span>Astera Host <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#how-it-works"><span data-i18n="guide.overview.53">무엇이 왜 바뀌었는지 이해하기</span><span>How It Works <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
-          <a href="#development-preview"><span data-i18n="preview.title">1.5.5 이후 새로 들어간 기능</span><span data-i18n="preview.label">개발 미리보기</span></a>
+          <a href="#development-preview"><span data-i18n="preview.title">Astera 1.5.6의 새 기능</span><span data-i18n="preview.label">공개 릴리스</span></a>
         </div>
       </section>
 
@@ -719,11 +719,11 @@ astera higgsfield use --account ACCOUNT_ID</code></pre>
       </section>
 
       <section class="guide-section" id="development-preview" aria-labelledby="preview-title">
-        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">1.5.5 이후 새로 들어간 기능</h2></div>
-        <p class="guide-note" data-i18n="preview.status">개발 브랜치에 들어간 기능입니다. 현재 공개 설치 버전은 Astera 1.5.5입니다.</p>
+        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">Astera 1.5.6의 새 기능</h2></div>
+        <p class="guide-note" data-i18n="preview.status"><a href="https://github.com/parsingk/Astera/releases/tag/v1.5.6" target="_blank" rel="noopener noreferrer">GitHub 릴리스</a>에서 Astera 1.5.6 설치 파일을 받을 수 있습니다.</p>
         <h3 class="cli-step-title" id="preview-workspace" data-i18n="guide.preview.workspace-title">파일 검색, 창 배치, 에이전트에게 맥락 보내기</h3>
         <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.preview.palette-title">명령 팔레트와 프로젝트 검색</h4><p data-i18n="guide.preview.palette"><strong>Ctrl/Cmd + Shift + P</strong>로 명령 팔레트를 여세요. <strong>Ctrl/Cmd + P</strong>는 이름으로 파일을 열고, <strong>Ctrl/Cmd + Shift + F</strong>는 파일 내용을 찾아 일치하는 줄로 이동합니다. 팔레트에서 <code>&gt;</code>는 명령, <code>%</code>는 내용 검색으로 전환합니다. 터미널에 포커스가 있으면 <strong>Ctrl + P</strong>는 셸에 전달됩니다. 내용 검색은 바이너리, 자격 증명 파일, 1 MB가 넘는 파일을 건너뜁니다. 프로젝트 루트의 <code>.ignore</code>에 제외할 파일을 더 지정할 수 있습니다.</p></article>
+          <article><h4 data-i18n="guide.preview.palette-title">명령 팔레트와 프로젝트 검색</h4><p data-i18n="guide.preview.palette">제목 표시줄 검색창이나 <strong>Ctrl/Cmd + Shift + P</strong>로 명령 팔레트를 여세요. <strong>Ctrl/Cmd + P</strong>는 이름으로 파일을 열고, <strong>Ctrl/Cmd + Shift + F</strong>는 파일 내용을 찾아 일치하는 줄로 이동합니다. 팔레트에서 <code>&gt;</code>는 명령, <code>%</code>는 내용 검색으로 전환합니다. 터미널에 포커스가 있으면 <strong>Ctrl + P</strong>는 셸에 전달됩니다. 내용 검색은 바이너리, 자격 증명 파일, 1 MB가 넘는 파일을 건너뜁니다. 프로젝트 루트의 <code>.ignore</code>에 제외할 파일을 더 지정할 수 있습니다.</p></article>
           <article><h4 data-i18n="guide.preview.layout-title">창 배치 저장</h4><p data-i18n="guide.preview.layout">팔레트에서 코딩, 에이전트 검토, 멀티 에이전트, DevOps 배치를 고르거나 이름을 붙여 직접 저장하세요. 앱을 다시 열면 창 분할, 탭, 패널이 복원됩니다. 세션 탭은 실행 중인 세션에 다시 연결되고 브라우저와 클러스터 탭은 직접 열 때 로드됩니다. <strong>설정 → 일반</strong>에서 창 배치 기억을 끌 수 있습니다.</p></article>
           <article><h4 data-i18n="guide.preview.context-title">에이전트에게 맥락 보내기</h4><p data-i18n="guide.preview.context">편집기에서 선택한 코드나 Run 로그를 미리 본 뒤 세션 입력창에 넣고 원하는 때에 전송하세요. 비밀값으로 보이는 값은 가려지고 자격 증명 파일은 제외됩니다. Job의 diff에서 변경 구간을 골라 수정 Job 초안을 만들 수도 있습니다.</p></article>
         </div>
@@ -735,11 +735,11 @@ astera higgsfield use --account ACCOUNT_ID</code></pre>
         </div>
         <h3 class="cli-step-title" id="preview-extensions" data-i18n="guide.preview.extensions-title">작업 공간과 Jobs 확장하기</h3>
         <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.preview.plugins-title">Plugin API 2</h4><p data-i18n="guide.preview.plugins">플러그인은 격리된 패널 탭과 사이드바 보기를 열고, 명령 팔레트와 상태 표시줄에 항목을 더하거나 테마를 제공할 수 있습니다. 플러그인 설정의 <strong>Inspector</strong>에서 호출, 거절, 최근 기록을 확인하세요. 플러그인 개발자는 CLI로 플러그인을 검증하고 테스트하고 패키지로 만들 수 있습니다.</p></article>
+          <article><h4 data-i18n="guide.preview.plugins-title">Plugin API 2</h4><p data-i18n="guide.preview.plugins">플러그인은 격리된 패널 탭과 사이드바 보기를 열고, 명령 팔레트와 상태 표시줄에 항목을 더하거나 테마를 제공할 수 있습니다. <strong>설정 → 플러그인</strong>에서 플러그인의 <strong>자세히</strong>를 열면 권한, 호출, 최근 기록을 확인할 수 있습니다. 플러그인 개발자는 CLI로 플러그인을 검증하고 테스트하고 패키지로 만들 수 있습니다.</p></article>
           <article><h4 data-i18n="guide.preview.catalog-title">서명된 카탈로그와 Safe Mode</h4><p data-i18n="guide.preview.catalog"><strong>설정 → 플러그인 → 카탈로그</strong>에서 신뢰하는 카탈로그와 공개 서명 키를 설정하세요. Astera는 인덱스와 패키지를 확인하고 설치 전 승인을 요청합니다. 카탈로그에서 설치한 버전이 철회되면 그 플러그인을 끕니다. <strong>Safe Mode</strong>를 켜면 다시 끌 때까지 모든 플러그인의 실행과 화면 표시가 멈춥니다.</p></article>
           <article id="preview-acp-workers"><h4 data-i18n="guide.preview.acp-title">외부 ACP 워커</h4><p data-i18n="guide.preview.acp"><strong>설정 → 에이전트 → 검토자</strong>에서 OpenCode처럼 Agent Client Protocol(ACP)을 지원하는 에이전트를 등록하고 새 Task 양식의 <strong>외부 에이전트</strong>에서 선택하세요. Astera나 사용자가 직접 배정하는 Run에서 에이전트는 Astera Sandbox 밖의 Run 폴더에서 작업합니다. 권한 확인을 켠 경우 Run 상세에서 답하세요. Task에 설정한 검사와 검토는 그대로 실행됩니다. 실패로 자동 수정이 필요한 경우 Astera가 진행 방법을 묻습니다.</p></article>
         </div>
-        <p data-i18n="guide.preview.source"><a href="https://github.com/parsingk/Astera/compare/v1.5.5...0ead06373b6134f65573bdd085ac1f5b747ec2d7" target="_blank" rel="noopener noreferrer">GitHub에서 v1.5.5 이후 개발 변경 사항 보기</a>.</p>
+        <p data-i18n="guide.preview.source">전체 기능과 수정 사항은 <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.6" target="_blank" rel="noopener noreferrer">Astera 1.5.6 릴리스 노트</a>에서 확인하세요.</p>
       </section>
 
       <section class="guide-section" id="faq" aria-labelledby="questions-title">
