@@ -26,7 +26,7 @@
         <p>In an agent profile, turn on <strong>Run in the sandbox</strong> and start a new Terminal or Chat session. Sandboxes limit writes to the work and temporary folders and restrict access to login folders and OS secret stores. The network stays available. Every sandbox Astera starts also denies the agents’ own login files, Claude Code’s <code>.credentials.json</code> and Codex’s <code>auth.json</code>.</p>
         <div class="page-table-wrap" role="region" aria-labelledby="sandbox-caption" tabindex="0">
           <table class="page-table">
-            <caption id="sandbox-caption">Sandbox coverage in Astera 1.5.5. Settings → Security &amp; Access → What the sandbox blocks lists the details for each platform.</caption>
+            <caption id="sandbox-caption">Sandbox coverage in Astera 1.5.6. Settings → Security &amp; Access → What the sandbox blocks lists the details for each platform.</caption>
             <thead><tr><th scope="col">Agent and platform</th><th scope="col">What runs the sandbox</th></tr></thead>
             <tbody>
               <tr><th scope="row">Codex on Windows, macOS, and Linux</th><td>Codex’s own sandbox. Needs Codex 0.160.0+. On Windows, each Codex account needs a one-time Set up with an administrator prompt. On Linux it blocks file-path session buses, not abstract sockets.</td></tr>
@@ -35,7 +35,7 @@
             </tbody>
           </table>
         </div>
-        <p>A sandboxed session cannot hand work to sessions, Jobs, or Tasks outside the sandbox, call the Host directly, or write Astera’s profile or installed code. Sandboxed Tasks run their command checks and reviewers under sandbox protection where it is available; Docker checks cannot run inside it, so they ask you first. <a href="/guide.html#sandbox">Sandbox in the guide</a></p>
+        <p>A sandboxed session cannot hand work to sessions, Jobs, or Tasks outside the sandbox, call the Host directly, or write Astera’s profile or installed code. An external agent that works a Task runs outside any sandbox, so sandboxed sessions and Jobs never hand work to one. Sandboxed Tasks run their command checks and reviewers under sandbox protection where it is available; Docker checks cannot run inside it, so they ask you first. <a href="/guide.html#sandbox">Sandbox in the guide</a></p>
       </section>
 
       <section class="guide-section" id="findings">
