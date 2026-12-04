@@ -49,7 +49,16 @@ def main(argv=None, fetch=fetch):
         print(f"no plugin snapshot at {path}: nothing to check")
         return 0
     snapshot = json.loads(path.read_text(encoding="utf-8"))
-    problems = compare(snapshot, fetch(snapshot["source"]))
+    # Only a snapshot of the official catalog is published; another catalog's would compare with itself (final review I3)
+    if snapshot.get("official") is not True:
+        print("the snapshot is not of the official catalog: take it with astera plugins registry-snapshot and no --index")
+        return 1
+    try:
+        live = fetch(snapshot["source"])
+    except OSError as error:
+        print(f"the live index could not be read at {snapshot['source']}: {error}")
+        return 1
+    problems = compare(snapshot, live)
     if problems:
         print("\n".join(problems))
         print("Take a new snapshot (astera plugins registry-snapshot) and build again before publishing.")

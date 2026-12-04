@@ -17,7 +17,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 import plugin_pages  # noqa: E402
 
 FIXTURE = ROOT / "design" / "fixtures" / "plugins"
-TODAY = datetime.date(2026, 12, 10)
+NOW = datetime.datetime(2026, 12, 10, tzinfo=datetime.timezone.utc)
+
+
+def expiry():
+    return datetime.datetime.fromisoformat(fixture()["expires"].replace("Z", "+00:00"))
 
 
 def fixture():
@@ -64,6 +68,38 @@ class PluginPagesTests(unittest.TestCase):
         listing = page_at(pages, "/plugins/")["bodyHtml"]
         self.assertIn(f"<strong>Linux Only</strong><small>Restricted UI, version {bare['latest']['version']}</small>", listing)
 
+    # Final review m6, m7, m14, m15, m16 and m17: what each page says, once, and right
+    def test_pages_say_what_the_index_says_in_their_own_words(self):
+        snapshot = fixture()
+        hello = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-hello-panel")
+        hello["latest"]["releaseNotes"] = hello["versions"][0]["releaseNotes"] = "First line\nSecond line"
+        pages = plugin_pages.plugin_pages(snapshot)
+        detail = page_at(pages, "/plugins/astera-hello-panel/")
+        # The meta description says the version first, so no sentence of the index runs into it
+        self.assertTrue(detail["description"].startswith(f"Version {hello['latest']['version']} of Hello Panel, from Astera's verified plugin catalog."))
+        # The trust level's meaning is said once
+        meaning = plugin_pages.esc(snapshot["words"]["en"]["trust"]["restricted-ui"]["meaning"])
+        self.assertEqual(detail["bodyHtml"].count(meaning), 1)
+        # Notes keep their lines
+        self.assertIn('<span class="plugin-notes">First line\nSecond line</span>', detail["bodyHtml"])
+        # A version for one platform says so where it is installed
+        only = page_at(pages, "/plugins/astera-linux-only/")["bodyHtml"]
+        install = only[only.index("data-install-steps"):]
+        self.assertIn("It runs on linux/x64 only.", install[: install.index("</section>")])
+        # The Korean list words a plugin with no description in Korean, and marks the catalog's English
+        bare = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-linux-only")
+        korean = page_at(pages, "/ko/plugins/")["bodyHtml"]
+        label = snapshot["words"]["ko"]["trust"]["restricted-ui"]["label"]
+        self.assertIn(f'<strong lang="en">Linux Only</strong> (영어)<small>{label}, 버전 {bare["latest"]["version"]}</small>', korean)
+        self.assertIn('<small lang="en">Greets you in a panel</small>', korean)
+        # Two plugins of one name get titles of their own
+        twin = copy.deepcopy(hello)
+        twin["id"] = "astera-hello-twin"
+        snapshot["plugins"].append(twin)
+        titles = [page["title"] for page in plugin_pages.plugin_pages(snapshot) if page["kind"] == "plugin"]
+        self.assertEqual(len(titles), len(set(titles)))
+        self.assertIn("Hello Panel (astera-hello-twin): Astera Plugin", titles)
+
     def test_a_plugin_with_every_version_revoked_gets_no_page(self):
         snapshot = fixture()
         hello = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-hello-panel")
@@ -87,18 +123,19 @@ class PluginPagesTests(unittest.TestCase):
     def test_index_text_is_escaped_in_the_page_and_in_json_ld(self):
         snapshot = fixture()
         hello = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-hello-panel")
-        hello["description"] = "</script><script>alert(1)</script>"
+        hello["description"] = "<!-- </script><script>alert(1)</script>"
         hello["name"] = 'Hello "Panel"'
         hello["publisher"]["name"] = "<b>Example</b>"
         detail = page_at(plugin_pages.plugin_pages(snapshot), "/plugins/astera-hello-panel/")
         # The lead is placed as markup by the build, so the page module escapes what it puts in it
         self.assertIn("&lt;b&gt;Example&lt;/b&gt;", detail["lead"])
-        self.assertIn("&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;", detail["bodyHtml"])
+        self.assertIn("&lt;!-- &lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;", detail["bodyHtml"])
         self.assertNotIn("<script>alert", detail["bodyHtml"])
         block = plugin_pages.json_ld_text(detail["jsonLdExtra"])
-        self.assertNotIn("</", block)
+        # Final review I2: no `<` at all, so neither `</script>` nor `<!--` can change how the script block ends
+        self.assertNotIn("<", block)
         app = json.loads(block)[0]
-        self.assertEqual(app["description"], "</script><script>alert(1)</script>")
+        self.assertEqual(app["description"], "<!-- </script><script>alert(1)</script>")
         self.assertEqual(app["name"], 'Hello "Panel"')
 
     def test_detail_page_says_only_what_the_index_says(self):
@@ -131,17 +168,21 @@ class PluginPagesTests(unittest.TestCase):
         self.assertIn('width="1" height="1"', body)
 
     def test_load_snapshot_leaves_out_missing_empty_and_expired(self):
-        self.assertEqual(plugin_pages.load_snapshot(FIXTURE / "none.json", TODAY), (None, "no plugin snapshot"))
-        snapshot, why = plugin_pages.load_snapshot(FIXTURE / "snapshot.json", TODAY)
+        self.assertEqual(plugin_pages.load_snapshot(FIXTURE / "none.json", NOW), (None, "no plugin snapshot"))
+        snapshot, why = plugin_pages.load_snapshot(FIXTURE / "snapshot.json", NOW, unofficial=True)
         self.assertIsNone(why)
         self.assertEqual(snapshot["sequence"], 3)
-        late = datetime.date.fromisoformat(fixture()["expires"][:10]) + datetime.timedelta(days=1)
-        self.assertEqual(plugin_pages.load_snapshot(FIXTURE / "snapshot.json", late), (None, f"the snapshot expired on {fixture()['expires'][:10]}"))
+        # Final review M5: expired from its exact time, not from the next day
+        self.assertIsNone(plugin_pages.load_snapshot(FIXTURE / "snapshot.json", expiry(), unofficial=True)[1])
+        late = expiry() + datetime.timedelta(seconds=1)
+        self.assertEqual(plugin_pages.load_snapshot(FIXTURE / "snapshot.json", late, unofficial=True), (None, f"the snapshot expired on {fixture()['expires']}"))
+        # Final review I3: a snapshot of another catalog is never published as the official one
+        self.assertEqual(plugin_pages.load_snapshot(FIXTURE / "snapshot.json", NOW), (None, "the snapshot is not of the official catalog"))
         empty = Path(self.id().replace(".", "_") + ".json")
         target = ROOT / "design" / "fixtures" / empty.name
         try:
             target.write_text(json.dumps({**fixture(), "plugins": []}), encoding="utf-8")
-            self.assertEqual(plugin_pages.load_snapshot(target, TODAY), (None, "the snapshot lists no plugin"))
+            self.assertEqual(plugin_pages.load_snapshot(target, NOW, unofficial=True), (None, "the snapshot lists no plugin"))
         finally:
             target.unlink()
 
@@ -165,7 +206,7 @@ class PluginBuildTests(unittest.TestCase):
             (target / "content" / "plugins" / "snapshot.json").write_text(json.dumps(snapshot), encoding="utf-8")
         return target
 
-    def build(self, site, today=TODAY):
+    def build(self, site, now=NOW):
         import contextlib
         import io
         import build_pages
@@ -176,7 +217,7 @@ class PluginBuildTests(unittest.TestCase):
         errors = io.StringIO()
         try:
             with contextlib.redirect_stderr(errors):
-                build_pages.main(today=today)
+                build_pages.main(now=now, unofficial=True)
             problems = validate_seo.check()[0]
         finally:
             build_pages.ROOT, build_pages.REGISTRY, build_pages.PLUGIN_SNAPSHOT, validate_seo.ROOT, sys.argv = saved
@@ -190,9 +231,22 @@ class PluginBuildTests(unittest.TestCase):
 
     def test_with_the_fixture_snapshot_the_built_site_validates(self):
         snapshot = fixture()
+        # Final review m8: a scoped id, and index text with markup and a word validate_seo takes for a placeholder (m17),
+        # through the whole build and validate_seo
+        scoped = copy.deepcopy(next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-linux-tool"))
+        scoped.update(id="@acme/astera-jira", name='Jira <b>"Panel"</b>', description="TODO lists <!-- and </script> tags", license="<i>MIT</i>")
+        scoped["publisher"]["name"] = "<b>Acme</b>"
+        snapshot["plugins"].append(scoped)
         site = self.copy_site(snapshot)
         problems, _ = self.build(site)
         self.assertEqual(problems, [])
+        page = (site / "plugins" / "@acme" / "astera-jira" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>Jira &lt;b&gt;&quot;Panel&quot;&lt;/b&gt;: Astera Plugin</title>", page)
+        self.assertIn('content="Version 1.1.0 of Jira &lt;b&gt;&quot;Panel&quot;&lt;/b&gt;', page)
+        self.assertNotIn("<b>", page)
+        block = page[page.index('<script type="application/ld+json">') + len('<script type="application/ld+json">'):]
+        self.assertNotIn("<", block[: block.index("</script>")])
+        self.assertIn("<loc>https://astera.run/plugins/@acme/astera-jira/</loc>", (site / "sitemap.xml").read_text(encoding="utf-8"))
         sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
         for plugin in [{"id": None}] + plugin_pages.listed(snapshot):
             path = "/plugins/" if plugin["id"] is None else plugin_pages.plugin_path(plugin["id"])
@@ -215,13 +269,13 @@ class PluginBuildTests(unittest.TestCase):
         # Pages built while it was good are taken away once it expired
         self.assertEqual(self.build(site)[0], [])
         self.assertTrue((site / "plugins" / "astera-hello-panel" / "index.html").is_file())
-        late = datetime.date.fromisoformat(snapshot["expires"][:10]) + datetime.timedelta(days=1)
-        problems, errors = self.build(site, today=late)
+        late = expiry() + datetime.timedelta(seconds=1)
+        problems, errors = self.build(site, now=late)
         self.assertEqual(problems, [])
         self.assertFalse((site / "plugins").exists())
         self.assertEqual((site / "sitemap.xml").read_text(encoding="utf-8"), before)
         self.assertNotIn("/plugins/", (site / "features" / "index.html").read_text(encoding="utf-8"))
-        self.assertIn(f"plugin pages left out: the snapshot expired on {snapshot['expires'][:10]}", errors)
+        self.assertIn(f"plugin pages left out: the snapshot expired on {snapshot['expires']}", errors)
 
 
 class SnapshotCheckTests(unittest.TestCase):
@@ -242,8 +296,33 @@ class SnapshotCheckTests(unittest.TestCase):
         self.assertIn("the live index is number 4, the snapshot number 3", problems)
         self.assertEqual(len(problems), 2)
         # main reads the snapshot's own source through fetch, and exits 1 on a problem
-        self.assertEqual(check_plugins_snapshot.main(["--snapshot", str(FIXTURE / "snapshot.json")], fetch=lambda source: index), 0)
-        self.assertEqual(check_plugins_snapshot.main(["--snapshot", str(FIXTURE / "snapshot.json")], fetch=lambda source: changed), 1)
+        official = ROOT / "design" / "fixtures" / f"{self.id().split('.')[-1]}.json"
+        official.write_text(json.dumps({**snapshot, "official": True}), encoding="utf-8")
+        self.addCleanup(official.unlink)
+        self.assertEqual(check_plugins_snapshot.main(["--snapshot", str(official)], fetch=lambda source: index), 0)
+        self.assertEqual(check_plugins_snapshot.main(["--snapshot", str(official)], fetch=lambda source: changed), 1)
+
+    # Final review I3 and m13: a snapshot of another catalog, and an index that cannot be read, are said in a sentence
+    def test_check_refuses_another_catalog_and_says_why_it_cannot_read(self):
+        import contextlib
+        import io
+        import check_plugins_snapshot
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(check_plugins_snapshot.main(["--snapshot", str(FIXTURE / "snapshot.json")], fetch=lambda source: b""), 1)
+        self.assertIn("the snapshot is not of the official catalog", out.getvalue())
+        official = ROOT / "design" / "fixtures" / f"{self.id().split('.')[-1]}.json"
+        official.write_text(json.dumps({**fixture(), "official": True}), encoding="utf-8")
+        self.addCleanup(official.unlink)
+
+        def offline(source):
+            raise OSError("network is unreachable")
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(check_plugins_snapshot.main(["--snapshot", str(official)], fetch=offline), 1)
+        self.assertIn("the live index could not be read", out.getvalue())
+        self.assertIn("network is unreachable", out.getvalue())
 
     def test_check_without_a_snapshot_says_so(self):
         import contextlib

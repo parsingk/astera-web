@@ -447,13 +447,14 @@ def plugin_leftovers(files):
     return sorted(name for name in found if name not in files)
 
 
-def main(today=None):
+def main(now=None, unofficial=False):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="fail when generated files are stale")
     args = parser.parse_args()
     pages = load_registry()
     extra = {}
-    snapshot, why = plugin_pages.load_snapshot(PLUGIN_SNAPSHOT, today or datetime.date.today())
+    # Expired from the exact time the index says (UTC), and only a snapshot of the official catalog is published
+    snapshot, why = plugin_pages.load_snapshot(PLUGIN_SNAPSHOT, now or datetime.datetime.now(datetime.timezone.utc), unofficial=unofficial)
     if snapshot is not None:
         pages = with_plugins(pages, snapshot)
         extra = plugin_pages.plugin_assets(snapshot, PLUGIN_SNAPSHOT.parent)

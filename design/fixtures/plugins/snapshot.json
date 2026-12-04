@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "source": "F:\\astera-work\\scratch\\pe-e1\\registry\\index.json",
+  "source": "https://catalog.example/index.json",
   "official": false,
   "sequence": 3,
   "generatedAt": "2026-12-04T04:43:19.816Z",

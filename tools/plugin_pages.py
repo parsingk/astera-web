@@ -27,6 +27,7 @@ LIST = {
         "h1": "Plugins for Astera",
         "lead": "Every plugin here comes from Astera's official catalog, whose index Astera verifies with its built-in keys before installing anything. Install them from Settings, Plugins, Catalog in the app.",
         "read": "Read",
+        "version": "version",
         "english": "",
         "verified": "Verified from catalog index {sequence} on {date}, good until {expires}.",
         "stale": "This listing may be out of date: its catalog index was good until {expires}. Check the catalog in Astera before installing.",
@@ -41,6 +42,7 @@ LIST = {
         "h1": "Astera 플러그인",
         "lead": "여기 있는 플러그인은 모두 Astera 공식 카탈로그에서 왔습니다. Astera는 설치하기 전에 내장된 키로 그 인덱스를 검증합니다. 앱의 설정 › 플러그인 › 카탈로그에서 설치하세요.",
         "read": "읽기",
+        "version": "버전",
         "english": " (영어)",
         "verified": "카탈로그 인덱스 {sequence}번으로 {date}에 검증했습니다. {expires}까지 유효합니다.",
         "stale": "이 목록은 오래된 것일 수 있습니다. 카탈로그 인덱스는 {expires}까지 유효했습니다. 설치하기 전에 Astera에서 카탈로그를 확인하세요.",
@@ -55,18 +57,23 @@ def esc(value):
 
 
 def json_ld_text(value):
-    """JSON for a script block: `</` is written `<\\/`, so no text from the index can close the block."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    """JSON for a script block with every `<` written as its escape, so no text from the index (`</script>`, `<!--`)
+    can change where the block ends; it parses back to the same text."""
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def load_snapshot(path, today):
-    """The snapshot and None, or None and why the plugin pages are left out (decision 1 and the expiry rule)."""
+def load_snapshot(path, now, unofficial=False):
+    """The snapshot and None, or None and why the plugin pages are left out (decision 1 and the expiry rule): only a
+    snapshot of the official catalog is published (`unofficial` is for the tests' fixture), and only until the exact time
+    its index expires (`now` is an aware datetime)."""
     path = Path(path)
     if not path.is_file():
         return None, "no plugin snapshot"
     snapshot = json.loads(path.read_text(encoding="utf-8"))
-    if today > datetime.date.fromisoformat(snapshot["expires"][:10]):
-        return None, f"the snapshot expired on {snapshot['expires'][:10]}"
+    if snapshot.get("official") is not True and not unofficial:
+        return None, "the snapshot is not of the official catalog"
+    if now > datetime.datetime.fromisoformat(snapshot["expires"].replace("Z", "+00:00")):
+        return None, f"the snapshot expired on {snapshot['expires']}"
     if not listed(snapshot):
         return None, "the snapshot lists no plugin"
     return snapshot, None
@@ -108,9 +115,12 @@ def _list_body(snapshot, locale):
     links = []
     for plugin in listed(snapshot):
         language = ' hreflang="en"' if locale != "en" else ""
-        summary = plugin.get("description") or _kind(snapshot, plugin, "en")
-        links.append(f'<a href="{esc(plugin_path(plugin["id"]))}"{language}><span><strong>{esc(plugin["name"])}{text["english"]}</strong>'
-                     f'<small>{esc(summary)}</small></span>'
+        # The catalog's own text is English: marked so on the Korean page, beside the Korean words this page adds
+        english = ' lang="en"' if locale != "en" else ""
+        summary = (f'<small{english}>{esc(plugin["description"])}</small>' if plugin.get("description")
+                   else f"<small>{esc(_kind(snapshot, plugin, locale))}</small>")
+        links.append(f'<a href="{esc(plugin_path(plugin["id"]))}"{language}><span><strong{english}>{esc(plugin["name"])}</strong>{text["english"]}'
+                     f'{summary}</span>'
                      f'<span>{text["read"]} <svg class="icon small"><use href="#i-arrow"/></svg></span></a>')
     return (f'      <nav class="feature-map hub-list" aria-labelledby="plugin-list-title">\n'
             f'        <h2 id="plugin-list-title">{esc(text["navLabel"])}</h2>\n        ' + "\n        ".join(links) + "\n      </nav>\n"
@@ -121,7 +131,7 @@ def _list_body(snapshot, locale):
 def _kind(snapshot, plugin, locale):
     """A plugin in a few words when it has no description: its trust level and newest version."""
     label = snapshot["words"][locale]["trust"].get(plugin["trustLevel"], {"label": plugin["trustLevel"]})["label"]
-    return f"{label}, version {plugin['latest']['version']}"
+    return f"{label}, {LIST[locale]['version']} {plugin['latest']['version']}"
 
 
 def _row(label, value):
@@ -178,12 +188,15 @@ def _detail_body(snapshot, plugin):
                  f'        <p>In Astera, open <strong>Settings</strong>, <strong>Plugins</strong>, <strong>Catalog</strong>, search for <code>{esc(plugin["id"])}</code>, '
                  'and press <strong>Install</strong>. Astera downloads the package, checks its sha256 against the signed index, and shows what it asks for before anything is installed.</p>\n'
                  f'        <pre class="command-example"><code>astera plugins catalog-install --id {esc(plugin["id"])}</code></pre>\n'
-                 '      </section>')
+                 # A version for some platforms says so where it is installed (final review m16)
+                 + (f'        <p>It runs on {esc(_platforms(latest))} only.</p>\n' if latest.get("platforms") else "")
+                 + '      </section>')
     parts.append(f'      <p class="guide-small plugin-stale" data-stale-note hidden>{esc(LIST["en"]["stale"].format(expires=snapshot["expires"][:10]))}</p>')
 
     changelog = []
     for version in plugin["versions"]:
-        notes = f" {esc(version['releaseNotes'])}" if version.get("releaseNotes") else ""
+        # Notes keep their lines (final review m14)
+        notes = f' <span class="plugin-notes">{esc(version["releaseNotes"])}</span>' if version.get("releaseNotes") else ""
         where = f" ({esc(_platforms(version))})" if version.get("platforms") else ""
         revoked = f' <span class="plugin-revoked">Revoked: {esc(version["revoked"])}</span>' if version.get("revoked") else ""
         changelog.append(f"          <li><strong>{esc(version['version'])}</strong>{where}{notes}{revoked}</li>")
@@ -193,9 +206,10 @@ def _detail_body(snapshot, plugin):
     support = []
     if plugin.get("issuesUrl"):
         support.append(f"        <p>Report a problem: {_link(plugin['issuesUrl'])}</p>")
-    limit = ("A trusted code plugin runs with your rights on your computer; its permissions limit only what it asks Astera for."
-             if plugin["trustLevel"] == "trusted" else trust["meaning"])
-    support.append(f"        <p>It runs only where Astera runs. {esc(limit)}</p>")
+    # The trust level's meaning is said once, above; trusted code gets its one limit here (final review m15)
+    limit = (" A trusted code plugin runs with your rights on your computer; its permissions limit only what it asks Astera for."
+             if plugin["trustLevel"] == "trusted" else "")
+    support.append(f"        <p>It runs only where Astera runs.{esc(limit)}</p>")
     support.append(f'        <p class="guide-small plugin-verified">{esc(_verified(snapshot, "en"))}</p>')
     parts.append('      <section class="guide-section" id="support">\n        <h2>Support and limits</h2>\n' + "\n".join(support) + "\n      </section>")
     return "\n\n".join(parts)
@@ -235,17 +249,21 @@ def plugin_pages(snapshot):
         if locale == "en":
             page["footerGroup"] = "features"
         pages.append(page)
+    names = [plugin["name"].casefold() for plugin in listed(snapshot)]
     for plugin in listed(snapshot):
-        description = plugin.get("description") or f"{plugin['name']}, a plugin for Astera"
         trust = snapshot["words"]["en"]["trust"].get(plugin["trustLevel"], {"label": plugin["trustLevel"]})["label"]
+        # Two plugins of one name get titles of their own, which search pages need (final review m17)
+        named = plugin["name"] if names.count(plugin["name"].casefold()) == 1 else f"{plugin['name']} ({plugin['id']})"
         publisher = plugin["publisher"].get("name") or plugin["publisher"]["id"]
         # The lead says what kind of plugin it is; the description follows in About (Task 8: it was said twice)
         lead = f"A {trust} plugin by {publisher}, version {plugin['latest']['version']}."
         pages.append({
             "id": f"plugin:{plugin['id']}", "kind": "plugin", "locale": "en", "path": plugin_path(plugin["id"]), "status": "published",
             "translationGroup": f"plugin:{plugin['id']}", "navLabel": plugin["name"], "section": "Plugins",
-            "title": f"{plugin['name']}: Astera Plugin",
-            "description": f"{description} Version {plugin['latest']['version']}, from Astera's verified plugin catalog.",
+            "title": f"{named}: Astera Plugin",
+            # The version first, so no sentence of the index runs into it (final review m6)
+            "description": f"Version {plugin['latest']['version']} of {plugin['name']}, from Astera's verified plugin catalog."
+                           + (f" {plugin['description']}" if plugin.get("description") else ""),
             "h1": plugin["name"], "lead": esc(lead),
             "socialImageAlt": SOCIAL_ALT["en"], "lastContentModified": date, "catalogExpires": snapshot["expires"],
             "bodyHtml": _detail_body(snapshot, plugin),

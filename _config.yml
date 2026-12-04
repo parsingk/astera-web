@@ -10,4 +10,5 @@ exclude:
   - design/test_plugins.py
   - design/fixtures/
   - design/downloads.test.cjs
+  - design/plugins.test.cjs
   - design/__pycache__/

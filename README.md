@@ -60,7 +60,7 @@ The design review includes Korean/English controls and **Check languages**. All 
 
 ## Plugin pages
 
-`/plugins/` (English and Korean) and one English page per plugin are built from a snapshot of Astera's official plugin catalog, `content/plugins/snapshot.json`, never from the signed index itself. The snapshot is written by Astera, which verifies the catalog with the keys built into the app exactly as it does before an install. With no snapshot, or one that lists no plugin, the build adds no plugin page, sitemap entry or link; that is the case while the official catalog has no plugin. A plugin whose every version is revoked gets no page; a revoked version is shown only in a changelog, marked.
+`/plugins/` (English and Korean) and one English page per plugin are built from a snapshot of Astera's official plugin catalog, `content/plugins/snapshot.json`, never from the signed index itself. The snapshot is written by Astera, which verifies the catalog with the keys built into the app as it does before an install. With no snapshot, one that lists no plugin, or one of another catalog than the official one, the build adds no plugin page, sitemap entry or link; that is the case while the official catalog has no plugin. A plugin whose every version is revoked gets no page; a revoked version is shown only in a changelog, marked.
 
 To publish the plugin pages, or refresh them:
 
@@ -73,9 +73,11 @@ python tools/validate_seo.py
 python -m unittest discover -s design -p 'test_plugins.py' -v
 ```
 
-Run them with an Astera that has the `registry-snapshot` command. The snapshot's screenshots go in `content/plugins/screenshots/`, which the command replaces each time; the build copies them beside each plugin's page. Review the changed pages, commit, and push: a push to `main` goes live.
+Run them with an Astera that has the `registry-snapshot` command. The snapshot's screenshots go in `content/plugins/screenshots/`, which the command marks as its own and replaces each time (it refuses a `screenshots` folder it did not write); the build copies them beside each plugin's page. Review the changed pages, commit, and push: a push to `main` goes live.
 
-Refresh the pages after every signing run of the catalog (at least every 90 days, before the index expires) and right after a revocation is signed, the same way. `check_plugins_snapshot.py` fails when the live index is not the one the snapshot was taken from. A build with a snapshot past its `expires` leaves the plugin pages out, removes the ones built before, and says why; a published page read after `expires` hides its install steps and says to check the catalog in Astera (`plugins.js`). With scripts off, every page still says when it was verified and until when.
+When a new snapshot cannot be taken right after a revocation, take the plugin pages down instead: delete `content/plugins/snapshot.json` and its `screenshots` folder, build, and push.
+
+Refresh the pages after every signing run of the catalog (at least every 90 days, before the index expires) and right after a revocation is signed, the same way. `check_plugins_snapshot.py` fails when the live index is not the one the snapshot was taken from, when the snapshot is not of the official catalog, and when the live index cannot be read. A build with a snapshot past its `expires` (to the second, in UTC) leaves the plugin pages out, removes the ones built before, and says why; a published page read after `expires` hides its install steps and says to check the catalog in Astera (`plugins.js`). With scripts off, every page still says when it was verified and until when.
 
 ## Included
 

@@ -87,6 +87,8 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if tag == "html":
             self.lang = attrs.get("lang")
+            # A plugin page, its text taken from the verified catalog (Astera PE-E part 2)
+            self.from_catalog = "data-catalog-expires" in attrs
         if "id" in attrs:
             self.ids.add(attrs["id"])
         if tag == "title":
@@ -158,7 +160,9 @@ def check():
     for relative, page in pages.items():
         url = SITE + page_url(relative)
         visible = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", page.source, flags=re.S)
-        if PLACEHOLDER.search(re.sub(r"<[^>]+>", " ", visible)):
+        # A plugin page says what its catalog entry says ("TODO" in a to-do plugin's description is not unfinished copy);
+        # its template is held by design/test_plugins.py
+        if not getattr(page, "from_catalog", False) and PLACEHOLDER.search(re.sub(r"<[^>]+>", " ", visible)):
             problems.append(f"{relative}: placeholder text ({PLACEHOLDER.search(re.sub(r'<[^>]+>', ' ', visible)).group(0)})")
         for image in page.images:
             if "alt" not in image or not image.get("width") or not image.get("height"):
