@@ -7,5 +7,7 @@ exclude:
   - tools/
   - content/
   - design/test_search.py
+  - design/test_plugins.py
+  - design/fixtures/
   - design/downloads.test.cjs
   - design/__pycache__/
