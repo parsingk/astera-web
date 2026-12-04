@@ -11,13 +11,20 @@ import datetime
 import html
 import json
 import re
+import sys
 from pathlib import Path
+
+import plugin_pages
 
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "content" / "pages.json"
+# The verified catalog snapshot `astera plugins registry-snapshot` writes (Astera PE-E part 2): plugin pages only with it
+PLUGIN_SNAPSHOT = ROOT / "content" / "plugins" / "snapshot.json"
+# Where the plugin pages are written: what the build no longer makes there is removed
+PLUGIN_OUTPUTS = ("plugins/", "ko/plugins/")
 SITE = "https://astera.run"
-ASSET_VERSION = "20261125-7"
+ASSET_VERSION = "20261204-1"
 
 ICONS = """  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
@@ -144,7 +151,7 @@ def localized(group, locale, pages):
 def parent_hub(page, pages):
     """The published hub in the page's locale whose path contains the page's path."""
     return next((hub for hub in published(pages)
-                 if hub["kind"] == "hub" and hub["locale"] == page["locale"]
+                 if hub["kind"] in ("hub", "collection") and hub["locale"] == page["locale"]
                  and hub is not page and page["path"].startswith(hub["path"])), None)
 
 
@@ -160,7 +167,7 @@ def theme_links(fragment):
 
 
 def json_ld(page, url, pages):
-    kind = {"guide": "TechArticle", "comparison": "TechArticle", "hub": "CollectionPage"}.get(page["kind"], "WebPage")
+    kind = {"guide": "TechArticle", "comparison": "TechArticle", "hub": "CollectionPage", "collection": "CollectionPage"}.get(page["kind"], "WebPage")
     document = {
         "@type": kind,
         "@id": url + "#webpage",
@@ -186,8 +193,9 @@ def json_ld(page, url, pages):
         "itemListElement": [{"@type": "ListItem", "position": position, **step}
                             for position, step in enumerate(trail, start=1)],
     }
-    data = {"@context": "https://schema.org", "@graph": [document, breadcrumb]}
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    data = {"@context": "https://schema.org", "@graph": [document, breadcrumb] + page.get("jsonLdExtra", [])}
+    # Text from a plugin's catalog entry can never close the script block
+    return plugin_pages.json_ld_text(data)
 
 
 def head(page, pages):
@@ -245,6 +253,9 @@ def head(page, pages):
         f'<script src="/main.js?v={ASSET_VERSION}" defer></script>',
         '<script src="/downloads.js" defer></script>',
     ]
+    if page.get("catalogExpires"):
+        # A plugin page read after its snapshot's expiry hides its install steps
+        lines.append(f'<script src="/plugins.js?v={ASSET_VERSION}" defer></script>')
     return "\n".join("  " + line for line in lines)
 
 
@@ -361,7 +372,8 @@ def footer(page, pages):
 
 def render(page, pages):
     ui = UI[page["locale"]]
-    body = theme_links((ROOT / page["body"]).read_text(encoding="utf-8").strip())
+    source = page["bodyHtml"] if "bodyHtml" in page else (ROOT / page["body"]).read_text(encoding="utf-8")
+    body = theme_links(source.strip())
     if page["kind"] == "hub":
         body = hub_list(page, pages) + "\n      " + body
     hub = parent_hub(page, pages)
@@ -370,8 +382,9 @@ def render(page, pages):
     breadcrumb = (f'<p class="guide-breadcrumb"><a href="{ui["home"]}" data-theme-link>Astera</a>'
                   f'<span>/</span>{section}</p>')
     lead = f'\n        <p class="guide-lead">{page["lead"]}</p>' if page.get("lead") else ""
+    catalog = f' data-catalog-expires="{esc(page["catalogExpires"])}"' if page.get("catalogExpires") else ""
     return f"""<!doctype html>
-<html lang="{page["locale"]}" data-static-language="{page["locale"]}">
+<html lang="{page["locale"]}" data-static-language="{page["locale"]}"{catalog}>
 <head>
 {head(page, pages)}
 </head>
@@ -407,28 +420,75 @@ def sitemap(pages):
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(entries) + "\n</urlset>\n")
 
 
-def outputs(pages):
+def outputs(pages, extra=None):
+    """Every generated file: text for pages and the sitemap, bytes for `extra` (the plugin screenshots)."""
     files = {"sitemap.xml": sitemap(pages)}
     for page in published(pages):
-        if page.get("body"):
+        if page.get("body") or "bodyHtml" in page:
             files[output_file(page["path"])] = render(page, pages)
+    files.update(extra or {})
     return files
 
 
-def main():
+def with_plugins(pages, snapshot):
+    """The registry with the plugin pages, and the features hubs linking the list page."""
+    pages = [dict(page, related=page.get("related", []) + ["plugins"]) if page["id"] in ("features", "features-ko") else page
+             for page in pages]
+    return pages + plugin_pages.plugin_pages(snapshot)
+
+
+def plugin_leftovers(files):
+    """Files under the plugin pages' folders this build does not make (a plugin gone, an expired snapshot)."""
+    found = []
+    for folder in PLUGIN_OUTPUTS:
+        base = ROOT / folder
+        if base.is_dir():
+            found += [path.relative_to(ROOT).as_posix() for path in base.rglob("*") if path.is_file()]
+    return sorted(name for name in found if name not in files)
+
+
+def main(today=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="fail when generated files are stale")
     args = parser.parse_args()
     pages = load_registry()
+    extra = {}
+    snapshot, why = plugin_pages.load_snapshot(PLUGIN_SNAPSHOT, today or datetime.date.today())
+    if snapshot is not None:
+        pages = with_plugins(pages, snapshot)
+        extra = plugin_pages.plugin_assets(snapshot, PLUGIN_SNAPSHOT.parent)
+    elif PLUGIN_SNAPSHOT.is_file():
+        print(f"plugin pages left out: {why}", file=sys.stderr)
+    files = outputs(pages, extra)
     stale = []
-    for name, content in outputs(pages).items():
+    for name, content in files.items():
         destination = ROOT / name
         if args.check:
-            if not destination.is_file() or destination.read_text(encoding="utf-8") != content:
+            if isinstance(content, bytes):
+                same = destination.is_file() and destination.read_bytes() == content
+            else:
+                same = destination.is_file() and destination.read_text(encoding="utf-8") == content
+            if not same:
                 stale.append(name)
         else:
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(content, encoding="utf-8", newline="\n")
+            if isinstance(content, bytes):
+                destination.write_bytes(content)
+            else:
+                destination.write_text(content, encoding="utf-8", newline="\n")
+    for name in plugin_leftovers(files):
+        if args.check:
+            stale.append(name)
+        else:
+            (ROOT / name).unlink()
+    if not args.check:
+        # And the folders that leaves empty, deepest first
+        for folder in PLUGIN_OUTPUTS:
+            base = ROOT / folder
+            if base.is_dir():
+                for path in sorted((p for p in base.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True) + [base]:
+                    if not any(path.iterdir()):
+                        path.rmdir()
     if stale:
         parser.error("stale generated files: " + ", ".join(stale))
 

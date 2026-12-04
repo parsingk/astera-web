@@ -59,3 +59,14 @@
   .page-cta { margin-top: 40px; }
   .search-page .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Plugin pages (Astera PE-E part 2): built from a verified catalog snapshot */
+.plugin-shot { margin: 22px 0 0; }
+.plugin-shot img { width: auto; max-width: 100%; height: auto; image-rendering: auto; }
+.plugin-facts td code { font-size: 11px; overflow-wrap: anywhere; word-break: break-all; }
+.page-article .guide-section .plugin-changelog li strong { color: var(--ink); }
+.plugin-revoked { color: var(--ink); font-weight: 600; }
+.plugin-revoked::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 6px 1px 4px; border-radius: 50%; background: var(--accent); }
+.plugin-verified { margin-top: 18px; color: var(--muted); }
+.plugin-stale { margin-top: 18px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--ink); }
+.plugin-stale[hidden] { display: none; }

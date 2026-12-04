@@ -132,5 +132,110 @@ class PluginPagesTests(unittest.TestCase):
         self.assertEqual(assets["plugins/astera-hello-panel/1.png"], (FIXTURE / "screenshots" / "astera-hello-panel" / "1.png").read_bytes())
 
 
+class PluginBuildTests(unittest.TestCase):
+    """The site's own build with and without a snapshot, in a copy of the repository."""
+
+    def copy_site(self, snapshot=None):
+        import shutil
+        import tempfile
+        target = Path(tempfile.mkdtemp(prefix="astera-web-")) / "site"
+        self.addCleanup(shutil.rmtree, target.parent, True)
+        shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        if snapshot is not None:
+            shutil.copytree(FIXTURE / "screenshots", target / "content" / "plugins" / "screenshots")
+            (target / "content" / "plugins" / "snapshot.json").write_text(json.dumps(snapshot), encoding="utf-8")
+        return target
+
+    def build(self, site, today=TODAY):
+        import contextlib
+        import io
+        import build_pages
+        import validate_seo
+        saved = (build_pages.ROOT, build_pages.REGISTRY, build_pages.PLUGIN_SNAPSHOT, validate_seo.ROOT, sys.argv)
+        build_pages.ROOT, build_pages.REGISTRY, build_pages.PLUGIN_SNAPSHOT = site, site / "content" / "pages.json", site / "content" / "plugins" / "snapshot.json"
+        validate_seo.ROOT, sys.argv = site, ["build_pages.py"]
+        errors = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(errors):
+                build_pages.main(today=today)
+            problems = validate_seo.check()[0]
+        finally:
+            build_pages.ROOT, build_pages.REGISTRY, build_pages.PLUGIN_SNAPSHOT, validate_seo.ROOT, sys.argv = saved
+        return problems, errors.getvalue()
+
+    def test_without_a_snapshot_the_site_is_unchanged(self):
+        import build_pages
+        for name, content in build_pages.outputs(build_pages.load_registry()).items():
+            with self.subTest(file=name):
+                self.assertEqual((ROOT / name).read_text(encoding="utf-8"), content)
+
+    def test_with_the_fixture_snapshot_the_built_site_validates(self):
+        snapshot = fixture()
+        site = self.copy_site(snapshot)
+        problems, _ = self.build(site)
+        self.assertEqual(problems, [])
+        sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
+        for plugin in [{"id": None}] + plugin_pages.listed(snapshot):
+            path = "/plugins/" if plugin["id"] is None else plugin_pages.plugin_path(plugin["id"])
+            self.assertIn(f"<loc>https://astera.run{path}</loc>", sitemap)
+        self.assertIn("<loc>https://astera.run/ko/plugins/</loc>", sitemap)
+        self.assertIn('href="/plugins/"', (site / "features" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="/ko/plugins/"', (site / "ko" / "features" / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual((site / "plugins" / "astera-hello-panel" / "1.png").read_bytes(), (FIXTURE / "screenshots" / "astera-hello-panel" / "1.png").read_bytes())
+        detail = (site / "plugins" / "astera-hello-panel" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'data-catalog-expires="{snapshot["expires"]}"', detail)
+        self.assertIn('/plugins.js?v=', detail)
+        self.assertIn('"@type":"SoftwareApplication"', detail)
+        # The list page has no breadcrumb parent, and a detail page's breadcrumb names the list page
+        self.assertIn('<a href="/plugins/" data-theme-link>Plugins</a>', detail)
+
+    def test_an_expired_snapshot_adds_nothing_and_says_why(self):
+        snapshot = fixture()
+        site = self.copy_site(snapshot)
+        before = (site / "sitemap.xml").read_text(encoding="utf-8")
+        # Pages built while it was good are taken away once it expired
+        self.assertEqual(self.build(site)[0], [])
+        self.assertTrue((site / "plugins" / "astera-hello-panel" / "index.html").is_file())
+        late = datetime.date.fromisoformat(snapshot["expires"][:10]) + datetime.timedelta(days=1)
+        problems, errors = self.build(site, today=late)
+        self.assertEqual(problems, [])
+        self.assertFalse((site / "plugins").exists())
+        self.assertEqual((site / "sitemap.xml").read_text(encoding="utf-8"), before)
+        self.assertNotIn("/plugins/", (site / "features" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f"plugin pages left out: the snapshot expired on {snapshot['expires'][:10]}", errors)
+
+
+class SnapshotCheckTests(unittest.TestCase):
+    """tools/check_plugins_snapshot.py, run before a push: the snapshot is the index the catalog serves now."""
+
+    def test_check_passes_on_the_same_index_and_fails_on_another(self):
+        import check_plugins_snapshot
+        snapshot = fixture()
+        index = (FIXTURE / "index.json").read_bytes()
+        self.assertEqual(check_plugins_snapshot.compare(snapshot, index), [])
+        changed = index.replace(b'"Greets you in a panel"', b'"Greets you in a panel!"')
+        problems = check_plugins_snapshot.compare(snapshot, changed)
+        self.assertEqual(len(problems), 1)
+        self.assertTrue(problems[0].startswith("the live index is not the one the snapshot was taken from (sha256 "))
+        newer = json.loads(index)
+        newer["sequence"] = 4
+        problems = check_plugins_snapshot.compare(snapshot, json.dumps(newer).encode("utf-8"))
+        self.assertIn("the live index is number 4, the snapshot number 3", problems)
+        self.assertEqual(len(problems), 2)
+        # main reads the snapshot's own source through fetch, and exits 1 on a problem
+        self.assertEqual(check_plugins_snapshot.main(["--snapshot", str(FIXTURE / "snapshot.json")], fetch=lambda source: index), 0)
+        self.assertEqual(check_plugins_snapshot.main(["--snapshot", str(FIXTURE / "snapshot.json")], fetch=lambda source: changed), 1)
+
+    def test_check_without_a_snapshot_says_so(self):
+        import contextlib
+        import io
+        import check_plugins_snapshot
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = check_plugins_snapshot.main(["--snapshot", str(FIXTURE / "none.json")], fetch=lambda source: b"")
+        self.assertEqual(code, 0)
+        self.assertIn("no plugin snapshot", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
