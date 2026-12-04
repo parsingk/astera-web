@@ -1,0 +1,2 @@
+# The plugin fixtures are hashed byte for byte (an index and the snapshot taken from it): no line-ending conversion
+design/fixtures/** -text
