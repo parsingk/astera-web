@@ -58,6 +58,25 @@ python tools/validate_seo.py
 
 The design review includes Korean/English controls and **Check languages**. All 38 language checks passed, covering language selection, translated copy, English display headings, navigation, and storage restrictions. The bilingual layout review passed all 32 combinations (two pages × two languages × two themes × four widths); the interaction review passed 26 home / 30 Guide checks per language, including the hero's pointer response and reset. Earlier Korean captures, before the English-only header and inline GIFs: [home](design/ko-desktop.png), [Guide](design/ko-guide.png).
 
+## Plugin pages
+
+`/plugins/` (English and Korean) and one English page per plugin are built from a snapshot of Astera's official plugin catalog, `content/plugins/snapshot.json`, never from the signed index itself. The snapshot is written by Astera, which verifies the catalog with the keys built into the app exactly as it does before an install. With no snapshot, or one that lists no plugin, the build adds no plugin page, sitemap entry or link; that is the case while the official catalog has no plugin. A plugin whose every version is revoked gets no page; a revoked version is shown only in a changelog, marked.
+
+To publish the plugin pages, or refresh them:
+
+```powershell
+astera plugins registry-snapshot --out content/plugins/snapshot.json
+python tools/check_plugins_snapshot.py
+python tools/build_pages.py
+python tools/build_pages.py --check
+python tools/validate_seo.py
+python -m unittest discover -s design -p 'test_plugins.py' -v
+```
+
+Run them with an Astera that has the `registry-snapshot` command. The snapshot's screenshots go in `content/plugins/screenshots/`, which the command replaces each time; the build copies them beside each plugin's page. Review the changed pages, commit, and push: a push to `main` goes live.
+
+Refresh the pages after every signing run of the catalog (at least every 90 days, before the index expires) and right after a revocation is signed, the same way. `check_plugins_snapshot.py` fails when the live index is not the one the snapshot was taken from. A build with a snapshot past its `expires` leaves the plugin pages out, removes the ones built before, and says why; a published page read after `expires` hides its install steps and says to check the catalog in Astera (`plugins.js`). With scripts off, every page still says when it was verified and until when.
+
 ## Included
 
 - Bilingual [Astera 1.5.6 guide](http://127.0.0.1:5173/guide.html#development-preview) for workspace search and layouts, tests and review, Plugin API 2, and external ACP workers. The home page and feature index link to the guide and the [public release](https://github.com/parsingk/Astera/releases/tag/v1.5.6).
