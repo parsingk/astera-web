@@ -108,7 +108,7 @@ def _list_body(snapshot, locale):
     links = []
     for plugin in listed(snapshot):
         language = ' hreflang="en"' if locale != "en" else ""
-        summary = plugin.get("description") or plugin["name"]
+        summary = plugin.get("description") or _kind(snapshot, plugin, "en")
         links.append(f'<a href="{esc(plugin_path(plugin["id"]))}"{language}><span><strong>{esc(plugin["name"])}{text["english"]}</strong>'
                      f'<small>{esc(summary)}</small></span>'
                      f'<span>{text["read"]} <svg class="icon small"><use href="#i-arrow"/></svg></span></a>')
@@ -116,6 +116,12 @@ def _list_body(snapshot, locale):
             f'        <h2 id="plugin-list-title">{esc(text["navLabel"])}</h2>\n        ' + "\n        ".join(links) + "\n      </nav>\n"
             f'      <p class="guide-small plugin-verified">{esc(_verified(snapshot, locale))}</p>\n'
             f'      <p class="guide-small plugin-stale" data-stale-note hidden>{esc(text["stale"].format(expires=snapshot["expires"][:10]))}</p>')
+
+
+def _kind(snapshot, plugin, locale):
+    """A plugin in a few words when it has no description: its trust level and newest version."""
+    label = snapshot["words"][locale]["trust"].get(plugin["trustLevel"], {"label": plugin["trustLevel"]})["label"]
+    return f"{label}, version {plugin['latest']['version']}"
 
 
 def _row(label, value):
@@ -137,7 +143,7 @@ def _detail_body(snapshot, plugin):
         about.append(f'        <p>{esc(plugin["description"])}</p>')
     for shot in plugin.get("screenshots", []):
         about.append(f'        <figure class="plugin-shot"><img src="{esc(plugin_path(plugin["id"]) + shot["file"].split("/")[-1])}" alt="{esc(shot["alt"])}" '
-                     f'width="{int(shot["width"])}" height="{int(shot["height"])}" loading="lazy"><figcaption>{esc(shot["alt"])}</figcaption></figure>')
+                     f'width="{int(shot["width"])}" height="{int(shot["height"])}" loading="lazy"><figcaption aria-hidden="true">{esc(shot["alt"])}</figcaption></figure>')
     parts.append('      <section class="guide-section" id="about">\n' + "\n".join(about) + "\n      </section>")
 
     rows = [
@@ -145,7 +151,7 @@ def _detail_body(snapshot, plugin):
         _row("Runs on", f"Astera {esc(latest['asteraRange'])}, {esc(_platforms(latest))}"),
     ]
     if latest.get("apiVersion"):
-        rows.append(_row("Plugin API", esc(f"Plugin API {latest['apiVersion']}")))
+        rows.append(_row("Plugin API", esc(latest["apiVersion"])))
     rows.append(_row("Publisher", esc(f"{publisher['name']} ({publisher['id']})" if publisher.get("name") else publisher["id"])))
     if plugin.get("license"):
         rows.append(_row("License", esc(plugin["license"])))
@@ -231,12 +237,16 @@ def plugin_pages(snapshot):
         pages.append(page)
     for plugin in listed(snapshot):
         description = plugin.get("description") or f"{plugin['name']}, a plugin for Astera"
+        trust = snapshot["words"]["en"]["trust"].get(plugin["trustLevel"], {"label": plugin["trustLevel"]})["label"]
+        publisher = plugin["publisher"].get("name") or plugin["publisher"]["id"]
+        # The lead says what kind of plugin it is; the description follows in About (Task 8: it was said twice)
+        lead = f"A {trust} plugin by {publisher}, version {plugin['latest']['version']}."
         pages.append({
             "id": f"plugin:{plugin['id']}", "kind": "plugin", "locale": "en", "path": plugin_path(plugin["id"]), "status": "published",
             "translationGroup": f"plugin:{plugin['id']}", "navLabel": plugin["name"], "section": "Plugins",
             "title": f"{plugin['name']}: Astera Plugin",
             "description": f"{description} Version {plugin['latest']['version']}, from Astera's verified plugin catalog.",
-            "h1": plugin["name"], "lead": description,
+            "h1": plugin["name"], "lead": esc(lead),
             "socialImageAlt": SOCIAL_ALT["en"], "lastContentModified": date, "catalogExpires": snapshot["expires"],
             "bodyHtml": _detail_body(snapshot, plugin),
             "jsonLdExtra": [_software_application(snapshot, plugin)],

@@ -48,6 +48,22 @@ class PluginPagesTests(unittest.TestCase):
         self.assertEqual(detail["locale"], "en")
         self.assertEqual(detail["lastContentModified"], snapshot["generatedAt"][:10])
 
+    # Found on screen (Task 8): the lead repeated the description below it, a plugin with no description was listed by
+    # its name twice, the facts table said "Plugin API" twice, and each screenshot's alt text was read again in its caption
+    def test_pages_say_each_thing_once(self):
+        snapshot = fixture()
+        pages = plugin_pages.plugin_pages(snapshot)
+        hello = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-hello-panel")
+        detail = page_at(pages, "/plugins/astera-hello-panel/")
+        self.assertNotEqual(detail["lead"], hello["description"])
+        self.assertEqual(detail["lead"], f"A Restricted UI plugin by Example Org, version {hello['latest']['version']}.")
+        self.assertIn(f'<th scope="row">Plugin API</th><td>{hello["latest"]["apiVersion"]}</td>', detail["bodyHtml"])
+        self.assertIn('<figcaption aria-hidden="true">The Hello panel beside a terminal</figcaption>', detail["bodyHtml"])
+        bare = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-linux-only")
+        self.assertNotIn("description", bare)
+        listing = page_at(pages, "/plugins/")["bodyHtml"]
+        self.assertIn(f"<strong>Linux Only</strong><small>Restricted UI, version {bare['latest']['version']}</small>", listing)
+
     def test_a_plugin_with_every_version_revoked_gets_no_page(self):
         snapshot = fixture()
         hello = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-hello-panel")
@@ -73,7 +89,10 @@ class PluginPagesTests(unittest.TestCase):
         hello = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-hello-panel")
         hello["description"] = "</script><script>alert(1)</script>"
         hello["name"] = 'Hello "Panel"'
+        hello["publisher"]["name"] = "<b>Example</b>"
         detail = page_at(plugin_pages.plugin_pages(snapshot), "/plugins/astera-hello-panel/")
+        # The lead is placed as markup by the build, so the page module escapes what it puts in it
+        self.assertIn("&lt;b&gt;Example&lt;/b&gt;", detail["lead"])
         self.assertIn("&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;", detail["bodyHtml"])
         self.assertNotIn("<script>alert", detail["bodyHtml"])
         block = plugin_pages.json_ld_text(detail["jsonLdExtra"])
@@ -88,7 +107,7 @@ class PluginPagesTests(unittest.TestCase):
         words = snapshot["words"]["en"]
         body = page_at(plugin_pages.plugin_pages(snapshot), "/plugins/astera-hello-panel/")["bodyHtml"]
         latest = hello["latest"]
-        for text in [latest["version"], latest["asteraRange"], "every platform", f"Plugin API {latest['apiVersion']}",
+        for text in [latest["version"], latest["asteraRange"], "every platform",
                      words["trust"][hello["trustLevel"]]["label"], words["trust"][hello["trustLevel"]]["meaning"],
                      hello["license"], hello["sourceUrl"], hello["docsUrl"], hello["issuesUrl"],
                      f"astera plugins catalog-install --id {hello['id']}", f"Verified from catalog index {snapshot['sequence']}"]:
