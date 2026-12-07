@@ -71,3 +71,6 @@
 .plugin-verified { margin-top: 18px; color: var(--muted); }
 .plugin-stale { margin-top: 18px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--ink); }
 .plugin-stale[hidden] { display: none; }
+/* PE-J: a plugin its catalog no longer maintains */
+.plugin-badge { margin-left: 8px; padding: 0 6px; border: 1px solid var(--accent); border-radius: 6px; font-size: 11px; font-style: normal; color: var(--ink); }
+.plugin-deprecated { padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--ink); }

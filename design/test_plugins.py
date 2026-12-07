@@ -186,6 +186,35 @@ class PluginPagesTests(unittest.TestCase):
         finally:
             target.unlink()
 
+    # PE-J: a plugin its catalog says is no longer maintained, in the words the app gives the snapshot
+    def deprecated_fixture(self):
+        snapshot = fixture()
+        for locale, badge, replacement in (("en", "Not maintained", "{name} replaces it."), ("ko", "관리 중단", "대체 플러그인: {name}")):
+            snapshot["words"][locale]["deprecated"] = {"badge": badge, "replacement": replacement}
+        hello = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-hello-panel")
+        hello["deprecated"] = {"reason": "Moved <into> Linux Tool", "replacement": {"id": "astera-linux-tool", "name": "Linux Tool"}}
+        dep = next(plugin for plugin in snapshot["plugins"] if plugin["id"] == "astera-dep-panel")
+        dep["deprecated"] = {"reason": "Unmaintained"}
+        return snapshot
+
+    def test_deprecated_plugin_page_shows_badge_reason_and_replacement_link(self):
+        pages = plugin_pages.plugin_pages(self.deprecated_fixture())
+        detail = page_at(pages, "/plugins/astera-hello-panel/")["bodyHtml"]
+        self.assertIn('<p class="plugin-deprecated"><strong>Not maintained</strong> Moved &lt;into&gt; Linux Tool</p>', detail)
+        self.assertIn('<p class="plugin-deprecated-replacement"><a href="/plugins/astera-linux-tool/">Linux Tool</a> replaces it.</p>', detail)
+        plain = page_at(pages, "/plugins/astera-dep-panel/")["bodyHtml"]
+        self.assertIn('<strong>Not maintained</strong> Unmaintained', plain)
+        self.assertNotIn("plugin-deprecated-replacement", plain)
+        self.assertNotIn("plugin-deprecated", page_at(pages, "/plugins/astera-linux-tool/")["bodyHtml"])
+        for path, badge in (("/plugins/", "Not maintained"), ("/ko/plugins/", "관리 중단")):
+            self.assertIn(f'<em class="plugin-badge">{badge}</em>', page_at(pages, path)["bodyHtml"])
+
+    def test_list_sorts_deprecated_last(self):
+        snapshot = self.deprecated_fixture()
+        ids = [plugin["id"] for plugin in plugin_pages.listed(snapshot)]
+        self.assertEqual(ids[-2:], ["astera-dep-panel", "astera-hello-panel"])
+        self.assertEqual(ids[:-2], [plugin["id"] for plugin in plugin_pages.listed(fixture()) if plugin["id"] not in ("astera-dep-panel", "astera-hello-panel")])
+
     def test_assets_are_the_snapshot_screenshots_at_public_paths(self):
         assets = plugin_pages.plugin_assets(fixture(), FIXTURE)
         self.assertEqual(sorted(assets), ["plugins/astera-hello-panel/1.png", "plugins/astera-hello-panel/2.png"])

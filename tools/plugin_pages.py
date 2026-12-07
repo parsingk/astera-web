@@ -2,7 +2,8 @@
 
 `astera plugins registry-snapshot --out content/plugins/snapshot.json` verifies the official catalog with the trust root
 built into Astera and writes the snapshot; this module turns it into registry-shaped pages for build_pages.py. It never
-reads the signed index itself, and says nothing a snapshot does not say: no rating, review, count or badge. A missing,
+reads the signed index itself, and says nothing a snapshot does not say: no rating, review or count, and no badge but the
+one the catalog gives a plugin it no longer maintains (PE-J). A missing,
 empty or expired snapshot builds no page at all.
 """
 
@@ -85,8 +86,15 @@ def plugin_path(plugin_id, locale="en"):
 
 
 def listed(snapshot):
-    """The plugins a page may offer: those with a version the catalog does not revoke, by name."""
-    return sorted((plugin for plugin in snapshot["plugins"] if plugin.get("latest")), key=lambda plugin: plugin["name"].casefold())
+    """The plugins a page may offer: those with a version the catalog does not revoke, by name, one its catalog says is no
+    longer maintained after the others (PE-J)."""
+    return sorted((plugin for plugin in snapshot["plugins"] if plugin.get("latest")),
+                  key=lambda plugin: (bool(plugin.get("deprecated")), plugin["name"].casefold()))
+
+
+def _deprecated_words(snapshot, locale):
+    """The app's words for a deprecation, as the snapshot carries them (PE-J); empty from a snapshot without them."""
+    return snapshot["words"][locale].get("deprecated") or {}
 
 
 def _date(snapshot):
@@ -119,7 +127,10 @@ def _list_body(snapshot, locale):
         english = ' lang="en"' if locale != "en" else ""
         summary = (f'<small{english}>{esc(plugin["description"])}</small>' if plugin.get("description")
                    else f"<small>{esc(_kind(snapshot, plugin, locale))}</small>")
-        links.append(f'<a href="{esc(plugin_path(plugin["id"]))}"{language}><span><strong{english}>{esc(plugin["name"])}</strong>{text["english"]}'
+        # PE-J: the badge the app shows for a plugin its catalog no longer maintains
+        badge = _deprecated_words(snapshot, locale).get("badge") if plugin.get("deprecated") else None
+        marked = f'<em class="plugin-badge">{esc(badge)}</em>' if badge else ""
+        links.append(f'<a href="{esc(plugin_path(plugin["id"]))}"{language}><span><strong{english}>{esc(plugin["name"])}</strong>{text["english"]}{marked}'
                      f'{summary}</span>'
                      f'<span>{text["read"]} <svg class="icon small"><use href="#i-arrow"/></svg></span></a>')
     return (f'      <nav class="feature-map hub-list" aria-labelledby="plugin-list-title">\n'
@@ -149,6 +160,17 @@ def _detail_body(snapshot, plugin):
     publisher = plugin["publisher"]
     parts = []
     about = [f'        <h2>About {esc(plugin["name"])}</h2>']
+    # PE-J: no longer maintained, why, and the plugin that replaces it, linked when it has a page here
+    deprecated = plugin.get("deprecated")
+    if deprecated:
+        said = _deprecated_words(snapshot, "en")
+        about.append(f'        <p class="plugin-deprecated"><strong>{esc(said.get("badge", ""))}</strong> {esc(deprecated["reason"])}</p>')
+        replacement = deprecated.get("replacement")
+        if replacement and "{name}" in said.get("replacement", ""):
+            paged = any(other["id"] == replacement["id"] for other in listed(snapshot))
+            name = f'<a href="{esc(plugin_path(replacement["id"]))}">{esc(replacement["name"])}</a>' if paged else esc(replacement["name"])
+            before, _, after = said["replacement"].partition("{name}")
+            about.append(f'        <p class="plugin-deprecated-replacement">{esc(before)}{name}{esc(after)}</p>')
     if plugin.get("description"):
         about.append(f'        <p>{esc(plugin["description"])}</p>')
     for shot in plugin.get("screenshots", []):
