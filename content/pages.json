@@ -164,16 +164,16 @@
       "socialImageAlt": "Astera logo with the tagline “Build beyond the stars” on a starry background",
       "lastContentModified": "2026-12-08",
       "lastVerified": "2026-12-08",
-      "verifiedVersion": "1.5.7",
+      "verifiedVersion": "1.5.8",
       "evidence": [
         {
           "url": "https://astera.run/guide.html",
-          "claim": "Released feature list matches the guide for Astera 1.5.7",
+          "claim": "Released feature list matches the guide for Astera 1.5.8",
           "checkedAt": "2026-12-08"
         },
         {
-          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.7",
-          "claim": "Astera 1.5.7 publicly releases the official plugins, the signed catalog with undoable updates and revocations, plugin tools for agents, pending and could-not-tell checks, and OpenCode as a worker",
+          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.8",
+          "claim": "Astera 1.5.8 puts Settings › Plugins in four tabs, lets the person choose and order the plugins on the left rail, gives plugins icons, and opens a catalog plugin’s details in a dialog",
           "checkedAt": "2026-12-08"
         }
       ]
@@ -965,16 +965,16 @@
       "socialImageAlt": "별이 빛나는 배경 위의 Astera 로고와 “Build beyond the stars” 문구",
       "lastContentModified": "2026-12-08",
       "lastVerified": "2026-12-08",
-      "verifiedVersion": "1.5.7",
+      "verifiedVersion": "1.5.8",
       "evidence": [
         {
           "url": "https://astera.run/guide.html",
-          "claim": "Released feature list matches the guide for Astera 1.5.7",
+          "claim": "Released feature list matches the guide for Astera 1.5.8",
           "checkedAt": "2026-12-08"
         },
         {
-          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.7",
-          "claim": "Astera 1.5.7 publicly releases the official plugins, the signed catalog with undoable updates and revocations, plugin tools for agents, pending and could-not-tell checks, and OpenCode as a worker",
+          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.8",
+          "claim": "Astera 1.5.8 puts Settings › Plugins in four tabs, lets the person choose and order the plugins on the left rail, gives plugins icons, and opens a catalog plugin’s details in a dialog",
           "checkedAt": "2026-12-08"
         }
       ]
