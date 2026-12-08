@@ -162,19 +162,19 @@
       "body": "content/en/features.html",
       "related": [],
       "socialImageAlt": "Astera logo with the tagline “Build beyond the stars” on a starry background",
-      "lastContentModified": "2026-11-30",
-      "lastVerified": "2026-11-30",
-      "verifiedVersion": "1.5.6",
+      "lastContentModified": "2026-12-08",
+      "lastVerified": "2026-12-08",
+      "verifiedVersion": "1.5.7",
       "evidence": [
         {
           "url": "https://astera.run/guide.html",
-          "claim": "Released feature list matches the guide for Astera 1.5.5",
-          "checkedAt": "2026-11-25"
+          "claim": "Released feature list matches the guide for Astera 1.5.7",
+          "checkedAt": "2026-12-08"
         },
         {
-          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.6",
-          "claim": "Astera 1.5.6 publicly releases the workspace changes, diagnostics and review, Plugin API 2, and ACP workers",
-          "checkedAt": "2026-11-30"
+          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.7",
+          "claim": "Astera 1.5.7 publicly releases the official plugins, the signed catalog with undoable updates and revocations, plugin tools for agents, pending and could-not-tell checks, and OpenCode as a worker",
+          "checkedAt": "2026-12-08"
         }
       ]
     },
@@ -963,19 +963,19 @@
       "body": "content/ko/features.html",
       "related": [],
       "socialImageAlt": "별이 빛나는 배경 위의 Astera 로고와 “Build beyond the stars” 문구",
-      "lastContentModified": "2026-11-30",
-      "lastVerified": "2026-11-30",
-      "verifiedVersion": "1.5.6",
+      "lastContentModified": "2026-12-08",
+      "lastVerified": "2026-12-08",
+      "verifiedVersion": "1.5.7",
       "evidence": [
         {
           "url": "https://astera.run/guide.html",
-          "claim": "Released feature list matches the guide for Astera 1.5.5",
-          "checkedAt": "2026-11-25"
+          "claim": "Released feature list matches the guide for Astera 1.5.7",
+          "checkedAt": "2026-12-08"
         },
         {
-          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.6",
-          "claim": "Astera 1.5.6 publicly releases the workspace changes, diagnostics and review, Plugin API 2, and ACP workers",
-          "checkedAt": "2026-11-30"
+          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.7",
+          "claim": "Astera 1.5.7 publicly releases the official plugins, the signed catalog with undoable updates and revocations, plugin tools for agents, pending and could-not-tell checks, and OpenCode as a worker",
+          "checkedAt": "2026-12-08"
         }
       ]
     },

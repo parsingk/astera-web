@@ -108,7 +108,7 @@
           <a href="#kubernetes" lang="en">Kubernetes</a>
           <a href="#creative-hub" lang="en">Creative Hub</a>
           <a href="#preferences" data-i18n="guide.common.30">설정과 업데이트</a>
-          <a href="#development-preview" data-i18n="preview.title">Astera 1.5.6의 새 기능</a>
+          <a href="#development-preview" data-i18n="preview.title">Astera 1.5.7의 새 기능</a>
           <a href="#faq" data-i18n="guide.common.32">질문과 단축키</a>
         </nav>
       </details>
@@ -152,7 +152,7 @@
           <a href="#creative-hub"><span data-i18n="guide.creative.find">창작 작업에 사용할 Higgsfield 계정 고르기</span><span lang="en">Creative Hub <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#host"><span data-i18n="guide.host.find">앱을 다시 열어 실행 중인 세션에 돌아오기</span><span>Astera Host <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#how-it-works"><span data-i18n="guide.overview.53">무엇이 왜 바뀌었는지 이해하기</span><span>How It Works <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
-          <a href="#development-preview"><span data-i18n="preview.title">Astera 1.5.6의 새 기능</span><span data-i18n="preview.label">공개 릴리스</span></a>
+          <a href="#development-preview"><span data-i18n="preview.title">Astera 1.5.7의 새 기능</span><span data-i18n="preview.label">공개 릴리스</span></a>
         </div>
       </section>
 
@@ -332,7 +332,7 @@ astera credentials doctor</code></pre>
         </ol>
         <div class="guide-feature-list">
           <article><h3 data-i18n="guide.sources.github-title">GitHub 이슈</h3><p data-i18n="guide.sources.github">Host 컴퓨터에 <code>gh</code>를 설치하고 로그인하세요. 프로젝트의 git 원격 저장소에 해당하는 열린 이슈를 읽습니다. 소유자(owner)·멤버(member)·협력자(collaborator)가 작성한 이슈만 Job으로 만들 수 있습니다. 닫힌 이슈와 풀 리퀘스트는 사용할 수 없으며, 선택할 수 없는 항목에는 이유가 표시됩니다.</p></article>
-          <article><h3 data-i18n="guide.sources.plugin-title">플러그인 소스</h3><p data-i18n="guide.sources.plugin"><a href="https://github.com/parsingk/Astera/tree/main/examples/plugins/linear-source" target="_blank" rel="noopener noreferrer">Linear 소스 예제</a>처럼 <code>job-source</code> 기능을 제공하는 플러그인을 설치하고 설정하세요. 설정이 필요하거나 실행할 수 없는 소스에는 이유가 표시됩니다. <strong>설정 → 플러그인</strong>에서 문제를 해결한 뒤 다시 시도하세요.</p></article>
+          <article><h3 data-i18n="guide.sources.plugin-title">플러그인 소스</h3><p data-i18n="guide.sources.plugin"><code>job-source</code>를 제공하는 플러그인을 설치하고 설정하세요. 공식 카탈로그의 GitLab Integration과 Jira Integration, 또는 <a href="https://github.com/parsingk/Astera/tree/main/examples/plugins/linear-source" target="_blank" rel="noopener noreferrer">Linear 소스 예제</a>가 있습니다. 설정이 필요하거나 실행할 수 없는 소스는 이유를 알려 줍니다. <strong>설정 → 플러그인</strong>에서 설정을 고친 뒤 다시 시도하세요. 소스 플러그인의 패널에서도 항목 하나로 이 창을 열 수 있습니다.</p></article>
         </div>
         <details class="guide-disclosure"><summary data-i18n="guide.sources.cli-title">CLI·MCP에서 소스로 Job 만들기</summary><div>
           <p data-i18n="guide.sources.cli"><code>projects list</code>에서 확인한 프로젝트 ID와 코디네이터의 ACCOUNT_ID를 사용하고, 12를 실제 이슈 번호로 바꾸세요. 생성 명령이 JOB_ID를 반환하면 준비된 뒤 별도로 실행합니다. 플러그인 소스는 <code>github</code>과 이슈 번호 대신 플러그인 ID와 티켓 ID를 사용합니다.</p>
@@ -382,7 +382,7 @@ astera runs reconverge --id RUN_ID</code></pre>
         <div class="guide-section-heading"><h2 id="completion-plugins-title" lang="en">Check completion by your own rules.</h2></div>
         <p data-i18n="guide.checks.intro"><code>completion-check</code> 플러그인으로 Task의 변경 사항을 검사하고 요약, 파일·줄 번호가 있는 지적, 보고서 링크를 받을 수 있습니다. 예를 들어 <a href="https://github.com/parsingk/Astera/tree/main/examples/plugins/debug-leftovers" target="_blank" rel="noopener noreferrer">debug-leftovers 예제</a>는 새로 추가한 콘솔 로그, debugger, TODO와 FIXME를 찾습니다.</p>
         <ol class="guide-instructions">
-          <li data-i18n="guide.checks.install"><strong>설정 → 플러그인</strong>에서 신뢰하는 검사 플러그인을 설치하고 사용하도록 켜세요. 설치만으로 Task에 검사가 연결되지는 않습니다.</li>
+          <li data-i18n="guide.checks.install"><strong>설정 → 플러그인</strong>에서 신뢰하는 검사 플러그인을 설치하고 켜세요. 공식 카탈로그에는 SonarQube Quality Gate, Trivy Security Scanner, GitLab Integration의 파이프라인 검사가 있습니다. 설치만으로 Task에 검사가 연결되지는 않습니다.</li>
           <li data-i18n="guide.checks.attach">로컬 Task를 추가할 때 실행 구성 옆에서 플러그인 검사를 고르세요. CLI에서는 <code>astera plugins list</code>의 ID를 사용해 <code>--validate</code>에 <code>plugin:PLUGIN_ID</code>를 지정합니다. 여러 검사는 나열한 순서로 실행하며 첫 실패에서 멈춥니다.</li>
           <li data-i18n="guide.checks.read">워커의 완료 보고 뒤 Task의 완료 상세에서 요약, 지적과 보고서 링크를 확인하세요. 자동 수정을 켰다면 실패한 검사의 지적을 워커에게 전달하고 Job에 정한 수정 횟수 안에서 다시 확인합니다.</li>
         </ol>
@@ -391,6 +391,7 @@ astera tasks add --job JOB_ID --account ACCOUNT_ID --spec "Implement the change 
 astera runs checks --id RUN_ID --human</code></pre>
         <p class="guide-small" data-i18n="guide.checks.commands">Job을 실행하기 전에 Task를 추가하고, 실행 후 받은 RUN_ID로 검사를 조회하세요. <code>--validate</code>에는 실행 구성 ID와 플러그인 ID를 쉼표로 구분해 함께 넣을 수 있습니다. 플러그인이 없거나 꺼져 있거나 완료 검사를 제공하지 않으면 <code>PLUGIN_CAPABILITY_MISSING</code>으로 거부합니다.</p>
         <p data-i18n="guide.checks.findings">Astera는 플러그인 검사의 <strong>처음 20개 지적</strong>을 보관하고, 전체 개수가 있으면 나머지가 몇 개인지도 표시합니다. 플러그인이 보고서 링크를 제공했다면 전체 내용은 그곳에서 확인하세요. 통과한 검사는 요약과 링크만 남기며 지적은 보관하지 않습니다. 플러그인 작성자는 <code>diagnostics</code>에 처음 20개를, <code>diagnosticsTotal</code>에 전체 개수를 반환할 수 있습니다.</p>
+        <p data-i18n="guide.checks.states">검사는 판단한 커밋을 밝힙니다. 아직 진행 중이라고 답할 수도 있고, 그러면 Astera가 30분 안에서 다시 묻습니다. 판단하지 못했다고 답할 수도 있습니다. 판단하지 못했거나, Task가 아닌 다른 커밋을 판단했거나, 30분 뒤에도 진행 중인 검사는 Job 그래프, Run 보고서, 수정 요청에 <strong>판단하지 못함</strong>으로 나오고, Task는 아래와 같은 질문을 기다립니다.</p>
         <h3 class="cli-step-title" data-i18n="guide.checks.unavailable-title">검사 자체를 할 수 없을 때</h3>
         <p data-i18n="guide.checks.unavailable">토큰 누락, 외부 서비스 장애, 플러그인 중단은 코드에 대한 지적이 아니라 검사를 수행하지 못한 오류입니다. Astera가 즉시 한 번 더 시도하고, 그래도 실행할 수 없으면 수정 횟수를 쓰지 않고 사용자 답변을 기다립니다. 질문을 열어 다음 중 하나를 고르세요.</p>
         <div class="guide-feature-list">
@@ -413,6 +414,11 @@ astera runs checks --id RUN_ID --human</code></pre>
         <div class="guide-note" data-i18n="guide.reviewers.readonly"><strong>읽기만 하도록 요청합니다.</strong> 에이전트가 읽기 외의 권한을 물으면 Astera가 모두 거절하고 에이전트가 파일을 바꾸면 검토를 멈춥니다. 다만 에이전트가 묻지 않고 실행하는 명령(<code>git status</code> 등)은 막지 못하고 새로 만든 추적되지 않는 파일도 알아채지 못합니다. 검토자는 <a href="#security-access">Credentials</a> 목록이 숨기는 변수 없이 시작하므로, 로그인 키를 숨겨 두었다면 로그인 단계에서 검토가 멈춥니다.</div>
         <p data-i18n="guide.reviewers.stops">에이전트가 검토를 끝내지 못해도 상대 제공자로 대신 검토하지 않습니다. Task가 멈추고 사용자에게 묻는데, 이유는 <code>the external reviewer</code>와 검토자 이름으로 시작합니다. Sandbox에서 실행한 작업은 외부 검토자에게 넘기지 않습니다. 외부 검토자는 Sandbox 안에서 돌지 않기 때문입니다. 그런 Task는 자동 검토를 쓰세요.</p>
         <p data-i18n="guide.reviewers.where">Astera가 꺼져 있어도 Host가 외부 검토를 실행합니다. 검토자 이름은 Run 상세와 <a href="#run-report">Run 결과 보고</a>에 나옵니다. 에이전트가 한 말은 프로필의 <code>review-logs</code> 폴더에 14일 동안, 최대 200개까지 보관됩니다.</p>
+        <h3 class="cli-step-title" id="review-on-diff" data-i18n="guide.preview.review-title">diff에서 검토 결과 보기</h3>
+        <p data-i18n="guide.preview.review">Run의 변경 파일에서 Task나 시도를 골라 해당 커밋 범위를 보세요. Astera는 기록된 범위를 근거로 어떤 시도가 파일을 바꿨는지 표시하고, 일치하는 diff 줄에 검토 결과와 상태·이력을 보여 줍니다. 다른 리비전의 검토 결과에는 표시가 붙습니다. 항목을 제외할 때는 메모를 남길 수 있고 <strong>에이전트로 고치기</strong>로 Task에 수정을 요청할 수 있습니다. 그 Task에서 수정할 수 없으면 새 Job 초안을 제안할 수 있습니다.</p>
+        <h3 class="cli-step-title" id="acp-workers" data-i18n="guide.preview.acp-title">외부 ACP 워커</h3>
+        <p data-i18n="guide.preview.acp"><strong>설정 → 에이전트 → 검토자</strong>에서 OpenCode처럼 Agent Client Protocol(ACP)을 지원하는 에이전트를 등록하고 새 Task 양식의 <strong>외부 에이전트</strong>에서 선택하세요. Astera나 사용자가 직접 배정하는 Run에서 에이전트는 Astera Sandbox 밖의 Run 폴더에서 작업합니다. 권한 확인을 켠 경우 Run 상세에서 답하세요. Task에 설정한 검사와 검토는 그대로 실행됩니다. 실패로 자동 수정이 필요한 경우 Astera가 진행 방법을 묻습니다.</p>
+        <p data-i18n="guide.reviewers.opencode"><strong>설정 → 에이전트</strong>의 OpenCode 기본 설정은 시험할 때와 시작할 때마다 OpenCode 1.19.6 이상인지 확인합니다. 멈춘 워커는 먼저 ACP로 취소를 요청하고, macOS와 Linux에서는 그 프로세스 묶음 전체를 끝냅니다. OpenCode가 자체 무료 모델을 쓰지 않게 하는 법과 Claude의 지침을 읽지 않게 하는 법도 설정에 나옵니다.</p>
         <p class="guide-small" data-i18n="guide.reviewers.reference">멈춘 이유별 뜻과 대처 방법은 <a href="https://github.com/parsingk/Astera/blob/main/docs/jobs.md#외부-검토자" target="_blank" rel="noopener noreferrer">외부 검토자 문서</a>를 확인하세요.</p>
       </section>
 
@@ -522,30 +528,40 @@ astera runs wait --id RUN_ID --timeout-ms 3600000</code></pre>
 
       <section class="guide-section" id="plugins" aria-labelledby="plugins-title">
         <div class="guide-section-heading"><h2 id="plugins-title" lang="en">Plugins. Connect Astera to your tools.</h2></div>
-        <p data-i18n="guide.plugins.intro">플러그인은 Astera가 Host와 함께 시작하고 종료하는 프로그램입니다. 외부 서비스로 알림을 보내거나 이벤트에 반응하고, Job으로 만들 티켓을 제공하거나 완료된 작업을 검사할 수 있습니다. 각각 별도 프로세스에서 Astera에 포함된 Node로 실행되므로 플러그인 설치에 별도의 Node.js 설치는 필요하지 않습니다.</p>
+        <p data-i18n="guide.plugins.intro">플러그인은 패널, 명령, Job 소스, 완료 검사, 알림, 에이전트용 도구를 더합니다. Astera의 공식 플러그인은 공식 카탈로그에 있고, Astera는 무엇이든 설치하기 전에 앱에 내장된 키로 이 카탈로그를 확인합니다. 각 플러그인은 Astera에 포함된 Node로 별도 프로세스에서 실행되므로 Node.js를 따로 설치할 필요가 없습니다.</p>
         <ol class="guide-instructions">
-          <li data-i18n="guide.plugins.install"><strong>설정 → 플러그인</strong>을 여세요. 준비된 플러그인 폴더는 <strong>폴더에서 설치…</strong>, npm에 공개된 플러그인은 <strong>패키지 이름으로 설치</strong>를 선택하세요.</li>
-          <li data-i18n="guide.plugins.approve">플러그인의 이름, 버전, 제공 기능과 요청 권한을 확인하세요. 허용하지 않을 권한의 체크를 끈 뒤 설치를 승인합니다.</li>
+          <li data-i18n="guide.plugins.install"><strong>설정 → 플러그인 → 카탈로그</strong>를 여세요. 출처(공식·커뮤니티), 신뢰 수준, 이 Astera에서 실행되는지로 거를 수 있습니다. <strong>세부 정보</strong>에는 확인에 쓴 서명된 인덱스, 패키지의 sha256, 실행되는 플랫폼과 Astera 버전, 문서, 버전마다의 안내가 나옵니다.</li>
+          <li data-i18n="guide.plugins.approve"><strong>설치</strong>를 누르세요. 설치하는 동안 지금 단계를 보여 주며, 자리를 잡기 전에는 취소할 수 있습니다. 플러그인의 신뢰 수준, 요청 권한, 접근하려는 네트워크 주소를 확인하고, 허용하지 않을 권한의 체크를 끈 뒤 승인하세요.</li>
           <li data-i18n="guide.plugins.configure">플러그인의 <strong>설정</strong>에서 필수 옵션과 비밀 값을 입력하세요. 실행 중인 플러그인은 저장하면 다시 시작합니다. 목록에 상태와 실행할 수 없는 이유가 표시되며, <strong>로그</strong>로 원인을 확인할 수 있습니다. 실패한 플러그인은 설정을 고친 뒤 <strong>다시 시작</strong>을 눌러야 합니다.</li>
-          <li data-i18n="guide.plugins.manage">설치한 채 실행만 멈추려면 <strong>사용 안 함</strong>, 설정·비밀 값·로그까지 함께 지우려면 <strong>제거</strong>를 선택하세요.</li>
+          <li data-i18n="guide.plugins.manage">설치한 채 실행만 멈추려면 <strong>사용 안 함</strong>을 선택하세요. <strong>제거</strong>는 비밀 값을 지우고 설정과 패널 데이터는 남깁니다. 같은 곳에서 다시 설치하면 남긴 것을 되찾으며, 남긴 것은 직접 지울 수도 있습니다.</li>
         </ol>
-        <div class="guide-note" data-i18n="guide.plugins.trust"><strong>신뢰하는 플러그인만 설치하세요.</strong> 플러그인은 사용자 권한으로 파일·네트워크·프로그램에 접근할 수 있습니다. 요청 권한은 Astera에 대한 호출만 제한하며 컴퓨터 접근을 격리하지 않습니다. 플러그인 설치와 변경은 설정이나 일반 셸에서 사용자가 직접 승인해야 하며, Astera 에이전트 세션에서는 할 수 없습니다.</div>
+        <p data-i18n="guide.plugins.folder">카탈로그에 없는 플러그인은 <strong>폴더에서 설치…</strong>로, npm에 공개된 플러그인은 <strong>패키지 이름으로 설치</strong>로 같은 승인을 거쳐 설치합니다. 폴더에서 설치할 때는 의존성을 먼저 설치해 두세요.</p>
+        <div class="guide-note" data-i18n="guide.plugins.trust"><strong>신뢰하는 플러그인만 설치하세요.</strong> 신뢰된 코드 플러그인은 사용자 권한으로 코드를 실행하며 파일·네트워크·프로그램에 접근할 수 있고, 요청 권한은 Astera에 대한 호출만 제한합니다. 제한된 UI 플러그인은 허용한 것에만 닿는 패널이고, 테마 같은 선언형 플러그인은 코드를 실행하지 않습니다. 플러그인 설치와 변경은 설정이나 일반 셸에서 사용자가 직접 승인해야 하며, Astera 에이전트 세션에서는 할 수 없습니다.</div>
         <div class="guide-feature-list">
+          <article id="plugin-updates"><h3 data-i18n="guide.plugins.updates-title">되돌릴 수 있는 업데이트</h3><p data-i18n="guide.plugins.updates">새 버전은 시작한 뒤에 확인하고, 실패하면 이전 버전이 저절로 돌아옵니다. 업데이트 전에는 무엇이 바뀌는지 보여 줍니다. 더해지거나 빠지는 권한과 네트워크 접근, 신뢰 수준이나 게시자 변경이 나옵니다. 버전을 바꾸는 설치는 먼저 플러그인의 설정과 패널 데이터를 백업해 최근 세 개를 남기고, 이전 버전으로 돌아갈 때 되살릴 수 있습니다. 카탈로그에서 설치한 플러그인은 자동 업데이트를 켜면 새로 요구하는 것이 없는 업데이트를 받고, 그렇지 않으면 기다리는 이유를 알려 줍니다.</p></article>
+          <article id="plugin-revocations"><h3 data-i18n="guide.plugins.revoked-title">회수와 관리 중단</h3><p data-i18n="guide.plugins.revoked">Host는 시작할 때와, 플러그인이 설치되어 있는 동안 6시간마다 카탈로그를 확인합니다. 카탈로그가 회수한 버전은 끄고, 설정의 점과 데스크톱 알림 한 번으로 알려 줍니다. 이 확인은 끌 수 있습니다. 카탈로그가 더 이상 관리하지 않는다고 표시한 플러그인은 사유와 대체 플러그인을 보여 주고 목록 맨 뒤에 놓이지만, 계속 실행됩니다.</p></article>
+          <article id="plugin-safe-mode"><h3 data-i18n="guide.plugins.safe-title">Safe Mode</h3><p data-i18n="guide.plugins.safe"><strong>Safe Mode</strong>는 끌 때까지 모든 플러그인과 UI를 멈춥니다. Host가 10분 안에 세 번 시작했는데도 안정되지 않으면 저절로 켜지고, 설정에 그 이유가 나옵니다.</p></article>
+          <article id="plugin-panels"><h3 data-i18n="guide.plugins.panels-title">작업 공간 안의 패널</h3><p data-i18n="guide.plugins.panels">플러그인은 패널 탭과 사이드바 보기를 열고, 팔레트에 명령을, 상태 표시줄에 항목을 더하며, 색 테마를 제공할 수 있습니다. 패널은 앱의 테마·글꼴·스크롤바를 따릅니다. 네트워크 주소에는 설치할 때나 처음 요청할 때 허락한 뒤에만 닿고, 비밀 값은 보지 않고 참조로만 쓰며, 파일은 사용자가 고르거나 이름을 정했을 때만 읽고 저장하고, 클릭한 직후에는 클립보드에 복사할 수 있습니다. 플러그인 설정의 <strong>자세히</strong>에서 호출, 거절, 최근 기록을 볼 수 있습니다.</p></article>
+          <article id="plugin-agent-tools"><h3 data-i18n="guide.plugins.tools-title">에이전트용 도구</h3><p data-i18n="guide.plugins.tools">플러그인은 에이전트 세션에 도구를 줄 수 있습니다. 에이전트는 <code>astera plugins tools</code>와 <code>astera plugins call</code>로, 또는 <a href="#mcp">MCP</a>의 <code>list_plugin_tools</code>와 <code>call_plugin_tool</code>로 도구를 찾아 부릅니다. 무언가를 바꾸는 도구는 플러그인 패널에서 승인을 기다리며, 기다리는 호출이 있으면 플러그인의 레일 버튼에 점이 뜹니다.</p></article>
+          <article><h3 data-i18n="guide.plugins.work-title">작업 소스와 완료 검사</h3><p data-i18n="guide.plugins.work"><code>job-source</code> 제공자는 <a href="#job-sources">소스에서 Job 만들기</a>에 티켓을 추가하고, 그 패널에서 항목으로 Job을 만드는 Astera 창을 열 수 있습니다. <code>completion-check</code> 제공자는 <a href="#completion-plugins">Task의 완료 조건</a>에 연결할 검사를 제공합니다. 설치한 플러그인마다 제공 기능이 목록에 표시됩니다.</p></article>
           <article><h3 data-i18n="guide.plugins.notifications-title">알림과 이벤트</h3><p data-i18n="guide.plugins.notifications">알림 제공자는 열린 질문, 입력이 필요한 세션, 실패·완료된 Run, 수정 횟수를 모두 쓴 작업, 사용량 한도와 계정 전환 소식을 Astera에 설정한 언어로 받습니다. <a href="https://github.com/parsingk/Astera/tree/main/examples/plugins/discord-notifier" target="_blank" rel="noopener noreferrer">Discord 알림 예제</a>로 연동 방법을 확인하세요. 이벤트 플러그인은 Host 이벤트를 순서대로 받고 처리에 실패하면 전달을 재시도합니다.</p></article>
-          <article><h3 data-i18n="guide.plugins.work-title">작업 소스와 완료 검사</h3><p data-i18n="guide.plugins.work"><code>job-source</code> 제공자는 <a href="#job-sources">소스에서 Job 만들기</a>에 티켓을 추가합니다. <code>completion-check</code> 제공자는 <a href="#completion-plugins">Task의 완료 조건</a>에 연결할 검사를 제공합니다. 설치한 플러그인마다 제공 기능이 목록에 표시됩니다.</p></article>
         </div>
         <p data-i18n="guide.plugins.delivery">이벤트 플러그인은 재시작하거나 사용 안 함 상태에서 돌아오면 Host의 이벤트 보관 범위 안에서 저장된 위치부터 이어받습니다. 플러그인을 제거하면 저장 위치도 지워집니다. 같은 이벤트가 다시 전달될 수 있으므로 연동 프로그램은 이벤트 ID로 중복을 걸러야 합니다. 전달 차례가 왔을 때 한 시간이 지난 알림은 건너뛰며 로그에 개수를 남깁니다.</p>
         <details class="guide-disclosure"><summary data-i18n="guide.plugins.logs-title">로그 일부가 보이지 않아요</summary><div>
           <p data-i18n="guide.plugins.logs">출력이 많은 플러그인이 Astera를 느리게 하지 않도록 플러그인 출력은 초당 1,000줄 또는 1,048,576자로 제한합니다. 초과한 줄은 생략하고 Host 로그에 개수를 남깁니다. 플러그인이 종료되면 생략한 마지막 20줄도 기록해 오류의 스택 추적을 확인할 수 있게 합니다. Host가 직접 남기는 로그는 생략하지 않습니다.</p>
         </div></details>
         <details class="guide-disclosure"><summary data-i18n="guide.plugins.cli-title">일반 셸에서 플러그인 관리하기</summary><div>
-          <p data-i18n="guide.plugins.cli"><a href="#headless-cli">astera 명령을 설치</a>한 뒤 일반 터미널에서 실행하세요. PLUGIN_PATH는 준비된 플러그인 폴더로, PLUGIN_ID는 패키지 이름으로 바꿉니다. 첫 명령은 요청 내용을 보여 주며 설치하지 않습니다. 검토 후 <code>--yes</code>를 붙여 다시 실행해 승인하거나 <code>--grant</code>로 허용할 권한을 지정하세요.</p>
-          <pre class="command-example" tabindex="0"><code>astera plugins install --path "PLUGIN_PATH"
+          <p data-i18n="guide.plugins.cli"><a href="#headless-cli">astera 명령을 설치</a>한 뒤 일반 터미널에서 실행하세요. PLUGIN_ID는 플러그인의 패키지 이름으로, PLUGIN_PATH는 준비된 플러그인 폴더로 바꿉니다. <code>--yes</code> 없이 설치하면 요청 내용만 보여 주고 설치하지 않습니다. 검토 후 <code>--yes</code>로 승인하거나 <code>--grant</code>로 일부 권한만 허용하세요.</p>
+          <pre class="command-example" tabindex="0"><code>astera plugins catalog --human
+astera plugins catalog-install --id PLUGIN_ID
+astera plugins install --path "PLUGIN_PATH"
 astera plugins list --human
-astera plugins settings --id PLUGIN_ID
-astera plugins logs --id PLUGIN_ID
-astera plugins doctor --id PLUGIN_ID</code></pre>
+astera plugins rollback --id PLUGIN_ID
+astera plugins logs --id PLUGIN_ID</code></pre>
           <p data-i18n="guide.plugins.npm">npm에서는 <code>astera plugins install --npm PACKAGE_NAME</code>으로 공개된 플러그인을 확인한 뒤 승인하세요. Astera가 필요한 npm 도구를 직접 받을 수 있습니다. 사내망에서 설치가 차단되면 오류에 나온 프록시 설정이나 준비된 폴더 설치 안내를 따르세요.</p>
+        </div></details>
+        <details class="guide-disclosure" id="plugin-authoring"><summary data-i18n="guide.plugins.author-title">플러그인 만들고 올리기</summary><div>
+          <p data-i18n="guide.plugins.author"><code>astera plugins init</code>은 플러그인 SDK 버전을 고정하고 라이선스를 넣어 플러그인을 시작합니다. <code>validate</code>는 라이선스가 없을 때, Astera 공식 플러그인용으로 남겨 둔 이름을 쓸 때, 아무것도 불러오지 않는 SDK 사본이 있을 때 경고합니다. <code>test</code>는 가짜 Host로 플러그인을 실행하고, 고정 파일로 Host 호출에 답할 수 있으며, 옛 커밋을 판단하는 검사를 잡아냅니다. <code>pack</code>은 패키지를 만들고 <code>publish --registry</code>는 카탈로그 제출물을 씁니다. <code>astera plugins guide</code>는 플러그인 안내서를 보여 주며, 모든 계정에 에이전트를 그 안내서로 보내는 <code>astera-plugin-authoring</code> 스킬이 생깁니다.</p>
         </div></details>
         <p class="guide-small" data-i18n="guide.plugins.limits">플러그인만으로 유휴 Host가 계속 유지되지는 않습니다. 반복해서 종료되면 실패 상태가 되므로 로그를 확인한 뒤 다시 시작하세요. 매니페스트, 권한, 비밀 값 처리, 패키징과 제공자 예제는 <a href="https://github.com/parsingk/Astera/blob/main/docs/plugins.md" target="_blank" rel="noopener noreferrer">플러그인 작성 가이드</a>를 확인하세요.</p>
       </section>
@@ -553,7 +569,7 @@ astera plugins doctor --id PLUGIN_ID</code></pre>
       <section class="guide-section" id="sdk" aria-labelledby="sdk-title">
         <div class="guide-section-heading"><h2 id="sdk-title" lang="en">SDK. Build on the same Host.</h2></div>
         <p data-i18n="guide.sdk.intro">공식 TypeScript 클라이언트인 <code>@astera-app/client</code>로 스크립트, CI 단계, 봇이나 대시보드를 만드세요. 앱·CLI·MCP와 같은 Host에 연결합니다. SDK로 만든 Job은 Astera에 표시되며 프로그램이 종료된 뒤에도 실행을 이어갑니다.</p>
-        <p class="guide-small" data-i18n="guide.sdk.versions">Astera 1.5.0의 <code>@astera-app/client</code> 0.5.0은 프로필 조회와 Job·Task의 프로필 선택을 지원하며 소스 정보·플러그인 검사 결과·GitHub 진행도 제공합니다. <code>@astera-app/plugin-sdk</code> 0.2.0은 이벤트·알림·작업 소스·완료 검사 도우미를 제공합니다.</p>
+        <p class="guide-small" data-i18n="guide.sdk.versions">Astera 1.5.7에는 <code>@astera-app/client</code> 0.8.0이 함께 나옵니다. Task의 외부 에이전트 워커와, 플러그인 검사 결과에서 판단하지 못했는지와 판단한 커밋이 더해졌습니다. <code>@astera-app/plugin-sdk</code> 0.4.0은 이벤트·알림·작업 소스·완료 검사 도우미에 더해 에이전트용 도구, Astera를 거치는 Host 코드의 네트워크 요청, 패널 테마 변수, 클립보드 쓰기, 소스 패널에서 Job 만들기 창 열기, 상태 표시줄 글자를 제공합니다.</p>
         <ol class="guide-instructions">
           <li data-i18n="guide.sdk.install">Node.js 22 이상과 Astera를 설치하고 에이전트 계정을 준비하세요. 연동 프로젝트에서 npm으로 클라이언트를 설치합니다. ESM·CommonJS와 TypeScript 타입을 제공합니다.</li>
           <li data-i18n="guide.sdk.host">Astera를 열거나 <code>astera host start</code>를 실행하세요. 클라이언트는 이미 실행 중인 Host에 연결하며 직접 시작하지 않습니다. Astera 세션 안에서 시작한 스크립트는 해당 세션의 프로필을 이어받습니다.</li>
@@ -658,6 +674,11 @@ astera --runtime RUNTIME_ID runs follow --id RUN_ID --human</code></pre>
       <section class="guide-section" id="workspace" aria-labelledby="workspace-title">
         <div class="guide-section-heading"><h2 id="workspace-title" lang="en">Keep the rest of your work close</h2></div>
         <div class="guide-feature-list">
+          <article id="workspace-search"><h3 data-i18n="guide.preview.palette-title">명령 팔레트와 프로젝트 검색</h3><p data-i18n="guide.preview.palette">제목 표시줄 검색창이나 <strong>Ctrl/Cmd + Shift + P</strong>로 명령 팔레트를 여세요. <strong>Ctrl/Cmd + P</strong>는 이름으로 파일을 열고, <strong>Ctrl/Cmd + Shift + F</strong>는 파일 내용을 찾아 일치하는 줄로 이동합니다. 팔레트에서 <code>&gt;</code>는 명령, <code>%</code>는 내용 검색으로 전환합니다. 터미널에 포커스가 있으면 <strong>Ctrl + P</strong>는 셸에 전달됩니다. 내용 검색은 바이너리, 자격 증명 파일, 1 MB가 넘는 파일을 건너뜁니다. 프로젝트 루트의 <code>.ignore</code>에 제외할 파일을 더 지정할 수 있습니다.</p></article>
+          <article id="saved-layouts"><h3 data-i18n="guide.preview.layout-title">창 배치 저장</h3><p data-i18n="guide.preview.layout">팔레트에서 코딩, 에이전트 검토, 멀티 에이전트, DevOps 배치를 고르거나 이름을 붙여 직접 저장하세요. 앱을 다시 열면 창 분할, 탭, 패널이 복원됩니다. 세션 탭은 실행 중인 세션에 다시 연결되고 브라우저와 클러스터 탭은 직접 열 때 로드됩니다. <strong>설정 → 일반</strong>에서 창 배치 기억을 끌 수 있습니다.</p></article>
+          <article id="send-context"><h3 data-i18n="guide.preview.context-title">에이전트에게 맥락 보내기</h3><p data-i18n="guide.preview.context">편집기에서 선택한 코드나 Run 로그를 미리 본 뒤 세션 입력창에 넣고 원하는 때에 전송하세요. 비밀값으로 보이는 값은 가려지고 자격 증명 파일은 제외됩니다. Job의 diff에서 변경 구간을 골라 수정 Job 초안을 만들 수도 있습니다.</p></article>
+          <article id="tests-tab"><h3 data-i18n="guide.preview.tests-title">테스트 탭</h3><p data-i18n="guide.preview.tests">실행 구성의 <strong>테스트 보고서</strong>에 JUnit XML 또는 Vitest JSON 결과 경로를 지정하세요. 하단 <strong>테스트</strong> 탭에서 실패한 테스트의 위치로 이동하거나 실행 구성을 다시 돌릴 수 있습니다. 지원하는 러너는 실패한 테스트만 다시 실행할 수 있습니다. Job이 이 구성을 완료 검사에 사용하면 실패 항목이 검사 결과에도 표시됩니다.</p></article>
+          <article id="problems"><h3 data-i18n="guide.preview.problems-title">문제 탭과 언어 서버</h3><p data-i18n="guide.preview.problems"><strong>Ctrl/Cmd + Shift + M</strong>으로 <strong>문제</strong> 탭을 열면 테스트, 완료 검사, 검토에서 발견한 항목을 골라 해당 줄로 이동할 수 있습니다. 선택한 항목은 세션으로 보내거나 에이전트에게 수정을 요청할 수 있습니다. <strong>설정 → 언어 서버</strong>에서 설치할 패키지를 확인하고 승인하면, 로컬 Host가 편집기에 열려 있는 TypeScript, JavaScript, Python 파일의 저장된 내용을 진단합니다.</p></article>
           <article><h3 data-i18n="guide.workspace.150">파일과 분할 패널</h3><p data-i18n="guide.workspace.151">파일을 수정 중인 세션 옆에 열어 두세요. 패널을 오른쪽이나 아래로 나누어 비교할 수 있습니다. 탐색기에는 git 상태가 표시되며 이름 변경, 복사, 파일 관리자에서 열기 등의 작업을 지원합니다. 직접 명령을 실행할 때는 프로젝트 터미널을 사용하세요.</p></article>
           <article><h3 data-i18n="guide.workspace.152">Markdown 미리보기</h3><p data-i18n="guide.workspace.153">Markdown 파일을 열고 <strong>Ctrl/Cmd + Shift + V</strong>를 누르면 편집기·분할·미리보기 모드를 순환합니다. 분할 모드에서는 편집기와 미리보기가 함께 스크롤됩니다.</p></article>
           <article id="terminal-paths"><h3 data-i18n="guide.paths.title">터미널 출력의 경로 열기</h3><p data-i18n="guide.paths.body">에이전트가 출력한 파일·폴더 경로가 링크로 표시되면 클릭하세요. 탐색기에 표시 중인 프로젝트 안의 폴더는 펼쳐지고 선택되며, 다른 폴더는 파일 관리자에서 열립니다. 공백이 있는 따옴표 경로, 한국어·일본어·중국어 문장에 붙은 경로, 터미널 줄 끝에서 나뉜 경로도 인식합니다. 이름을 출력한 뒤 파일을 만들었다면 생성 후 다시 마우스를 올려 링크를 확인하세요.</p></article>
@@ -716,30 +737,27 @@ astera higgsfield use --account ACCOUNT_ID</code></pre>
         </div>
         <p data-i18n="guide.preferences.fixes">1.5.0은 Codex 세션이 자신의 대화를 유지하도록 하고 터미널 종료 시 재사용된 Windows 프로세스 ID를 잘못 종료하지 않도록 수정했습니다. 링크인 <code>config.toml</code>을 유지하며 Sandbox 세션이 읽기 전용 파일을 만든 워크트리도 정리할 수 있습니다. 전체 변경은 <a href="https://github.com/parsingk/Astera/blob/main/docs/release-notes/v1.5.0.md" target="_blank" rel="noopener noreferrer">1.5.0 릴리스 노트</a>를 확인하세요.</p>
         <p data-i18n="guide.preferences.fixes155">1.5.1부터 1.5.5까지는 에이전트 탭·앱 탭 옆에서 패널과 터미널 크기 조절이 제대로 되도록 고쳤습니다. Claude Code의 아티팩트 주소 같은 터미널 하이퍼링크가 열립니다. 프로젝트가 열려 있지 않을 때 <code>localhost</code> 링크는 브라우저로 열립니다. 드롭다운은 Astera 테마를 따르고 Claude 세션이 스크린샷 폴더를 신뢰할지 더 이상 묻지 않습니다. 워커의 커밋이 잠긴 git index 때문에 실패하지 않습니다. 개수가 하나일 때의 영어·스페인어 문구가 올바르게 표시되고 일본어와 스페인어 번역도 모두 채워졌습니다. 버전별 내용은 <a href="https://github.com/parsingk/Astera/tree/main/docs/release-notes" target="_blank" rel="noopener noreferrer">릴리스 노트</a>를 확인하세요.</p>
+        <p data-i18n="guide.preferences.fixes156">1.5.6은 한 저장소에서 워크트리 두 개를 동시에 추가할 수 있게 하고, Finder나 Dock에서 연 macOS의 Astera에서 한국어 같은 비ASCII 글자를 복사할 수 있게 하며, 작업 중인 Job의 변경 사항 보기가 에이전트의 커밋을 방해하지 않게 합니다. 브라우저 탭에 포커스가 있어도 앱 단축키가 동작하고, 키보드 포커스가 설정 안에 머물며, 끊어진 Kubernetes 포트 포워드를 바로 알려 주고, 같은 업데이트를 두 번 수동 설치해도 됩니다.</p>
+        <p data-i18n="guide.preferences.fixes157">1.5.7은 Windows의 카탈로그 확인이 건너뛰어지지 않게 하고, 카탈로그를 정한 직후에도 설치할 수 있게 하며, 의존성을 설치하지 않은 플러그인 폴더는 빠진 이름과 함께 거절합니다. Safe Mode 때문에 플러그인이 실행되지 않는 이유를 사용자의 언어로 보여 주고, 대화 상자의 글자 칸을 앱의 다른 입력 양식처럼 그립니다. 버전별 내용은 <a href="https://github.com/parsingk/Astera/tree/main/docs/release-notes" target="_blank" rel="noopener noreferrer">릴리스 노트</a>에서 확인하세요.</p>
       </section>
 
       <section class="guide-section" id="development-preview" aria-labelledby="preview-title">
-        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">Astera 1.5.6의 새 기능</h2></div>
-        <p class="guide-note" data-i18n="preview.status"><a href="https://github.com/parsingk/Astera/releases/tag/v1.5.6" target="_blank" rel="noopener noreferrer">GitHub 릴리스</a>에서 Astera 1.5.6 설치 파일을 받을 수 있습니다.</p>
-        <h3 class="cli-step-title" id="preview-workspace" data-i18n="guide.preview.workspace-title">파일 검색, 창 배치, 에이전트에게 맥락 보내기</h3>
+        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">Astera 1.5.7의 새 기능</h2></div>
+        <p class="guide-note" data-i18n="preview.status"><a href="https://github.com/parsingk/Astera/releases/tag/v1.5.7" target="_blank" rel="noopener noreferrer">GitHub 릴리스</a>에서 Astera 1.5.7 설치 파일을 받을 수 있습니다.</p>
+        <h3 class="cli-step-title" id="preview-plugins" data-i18n="guide.new157.plugins-title">설치 전에 확인되는 공식 플러그인</h3>
         <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.preview.palette-title">명령 팔레트와 프로젝트 검색</h4><p data-i18n="guide.preview.palette">제목 표시줄 검색창이나 <strong>Ctrl/Cmd + Shift + P</strong>로 명령 팔레트를 여세요. <strong>Ctrl/Cmd + P</strong>는 이름으로 파일을 열고, <strong>Ctrl/Cmd + Shift + F</strong>는 파일 내용을 찾아 일치하는 줄로 이동합니다. 팔레트에서 <code>&gt;</code>는 명령, <code>%</code>는 내용 검색으로 전환합니다. 터미널에 포커스가 있으면 <strong>Ctrl + P</strong>는 셸에 전달됩니다. 내용 검색은 바이너리, 자격 증명 파일, 1 MB가 넘는 파일을 건너뜁니다. 프로젝트 루트의 <code>.ignore</code>에 제외할 파일을 더 지정할 수 있습니다.</p></article>
-          <article><h4 data-i18n="guide.preview.layout-title">창 배치 저장</h4><p data-i18n="guide.preview.layout">팔레트에서 코딩, 에이전트 검토, 멀티 에이전트, DevOps 배치를 고르거나 이름을 붙여 직접 저장하세요. 앱을 다시 열면 창 분할, 탭, 패널이 복원됩니다. 세션 탭은 실행 중인 세션에 다시 연결되고 브라우저와 클러스터 탭은 직접 열 때 로드됩니다. <strong>설정 → 일반</strong>에서 창 배치 기억을 끌 수 있습니다.</p></article>
-          <article><h4 data-i18n="guide.preview.context-title">에이전트에게 맥락 보내기</h4><p data-i18n="guide.preview.context">편집기에서 선택한 코드나 Run 로그를 미리 본 뒤 세션 입력창에 넣고 원하는 때에 전송하세요. 비밀값으로 보이는 값은 가려지고 자격 증명 파일은 제외됩니다. Job의 diff에서 변경 구간을 골라 수정 Job 초안을 만들 수도 있습니다.</p></article>
+          <article><h4 data-i18n="guide.new157.official-title">공식 플러그인 9개</h4><p data-i18n="guide.new157.official">Mermaid Editor, HTTP API Client, SonarQube Quality Gate, Docker Explorer, Database Explorer, Playwright Testing, GitLab Integration, Jira Integration, Trivy Security Scanner가 따로 설정하지 않아도 <strong>설정 → 플러그인 → 카탈로그</strong>에 나옵니다. 판단하고 설치하는 법은 <a href="#plugins">플러그인</a>을 보세요.</p></article>
+          <article><h4 data-i18n="guide.new157.judge-title">설치 전에 판단하기</h4><p data-i18n="guide.new157.judge">카탈로그를 거르고, 버전이 어디서 확인됐고 어디서 실행되는지 읽고, 설치가 진행되는 모습을 따라갈 수 있습니다. <a href="#plugins">플러그인</a>을 보세요.</p></article>
+          <article><h4 data-i18n="guide.new157.safe-title">되돌릴 수 있는 업데이트, 회수 소식</h4><p data-i18n="guide.new157.safe">업데이트가 실패하면 이전 버전이 돌아오고, 버전이 바뀌기 전에 데이터를 백업하며, 회수된 버전은 사용자의 컴퓨터에서 꺼집니다. <a href="#plugin-updates">업데이트</a>와 <a href="#plugin-revocations">회수</a>를 보세요.</p></article>
         </div>
-        <h3 class="cli-step-title" id="preview-checks" data-i18n="guide.preview.checks-title">테스트, 진단, 검토 결과 확인하기</h3>
+        <h3 class="cli-step-title" id="preview-work" data-i18n="guide.new157.work-title">에이전트 작업 속의 플러그인</h3>
         <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.preview.tests-title">테스트 탭</h4><p data-i18n="guide.preview.tests">실행 구성의 <strong>테스트 보고서</strong>에 JUnit XML 또는 Vitest JSON 결과 경로를 지정하세요. 하단 <strong>테스트</strong> 탭에서 실패한 테스트의 위치로 이동하거나 실행 구성을 다시 돌릴 수 있습니다. 지원하는 러너는 실패한 테스트만 다시 실행할 수 있습니다. Job이 이 구성을 완료 검사에 사용하면 실패 항목이 검사 결과에도 표시됩니다.</p></article>
-          <article><h4 data-i18n="guide.preview.problems-title">문제 탭과 언어 서버</h4><p data-i18n="guide.preview.problems"><strong>Ctrl/Cmd + Shift + M</strong>으로 <strong>문제</strong> 탭을 열면 테스트, 완료 검사, 검토에서 발견한 항목을 골라 해당 줄로 이동할 수 있습니다. 선택한 항목은 세션으로 보내거나 에이전트에게 수정을 요청할 수 있습니다. <strong>설정 → 언어 서버</strong>에서 설치할 패키지를 확인하고 승인하면, 로컬 Host가 편집기에 열려 있는 TypeScript, JavaScript, Python 파일의 저장된 내용을 진단합니다.</p></article>
-          <article><h4 data-i18n="guide.preview.review-title">diff에서 검토 결과 보기</h4><p data-i18n="guide.preview.review">Run의 변경 파일에서 Task나 시도를 골라 해당 커밋 범위를 보세요. Astera는 기록된 범위를 근거로 어떤 시도가 파일을 바꿨는지 표시하고, 일치하는 diff 줄에 검토 결과와 상태·이력을 보여 줍니다. 다른 리비전의 검토 결과에는 표시가 붙습니다. 항목을 제외할 때는 메모를 남길 수 있고 <strong>에이전트로 고치기</strong>로 Task에 수정을 요청할 수 있습니다. 그 Task에서 수정할 수 없으면 새 Job 초안을 제안할 수 있습니다.</p></article>
+          <article><h4 data-i18n="guide.new157.tools-title">에이전트용 도구</h4><p data-i18n="guide.new157.tools">에이전트가 명령줄이나 MCP로 플러그인 도구를 부르고, 무언가를 바꾸는 도구는 패널에서 사용자를 기다립니다. <a href="#plugin-agent-tools">에이전트용 도구</a>를 보세요.</p></article>
+          <article><h4 data-i18n="guide.new157.checks-title">Job 소스와 검사</h4><p data-i18n="guide.new157.checks">GitLab과 Jira 이슈가 Job이 되고, 검사는 아직 진행 중이거나 판단하지 못했다고 답하며 판단한 커밋을 밝힙니다. <a href="#job-sources">소스</a>와 <a href="#completion-plugins">검사</a>를 보세요.</p></article>
+          <article><h4 data-i18n="guide.new157.opencode-title">워커로 쓰는 OpenCode</h4><p data-i18n="guide.new157.opencode">OpenCode 기본 설정은 버전을 확인하고 워커를 깔끔하게 멈춥니다. <a href="#acp-workers">외부 ACP 워커</a>를 보세요.</p></article>
+          <article><h4 data-i18n="guide.new157.author-title">플러그인 만들고 올리기</h4><p data-i18n="guide.new157.author">명령줄로 플러그인을 시작하고, 검사하고, 시험하고, 제출할 수 있으며, 에이전트 스킬이 플러그인 안내서를 압니다. <a href="#plugin-authoring">플러그인 만들기</a>를 보세요.</p></article>
         </div>
-        <h3 class="cli-step-title" id="preview-extensions" data-i18n="guide.preview.extensions-title">작업 공간과 Jobs 확장하기</h3>
-        <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.preview.plugins-title">Plugin API 2</h4><p data-i18n="guide.preview.plugins">플러그인은 격리된 패널 탭과 사이드바 보기를 열고, 명령 팔레트와 상태 표시줄에 항목을 더하거나 테마를 제공할 수 있습니다. <strong>설정 → 플러그인</strong>에서 플러그인의 <strong>자세히</strong>를 열면 권한, 호출, 최근 기록을 확인할 수 있습니다. 플러그인 개발자는 CLI로 플러그인을 검증하고 테스트하고 패키지로 만들 수 있습니다.</p></article>
-          <article><h4 data-i18n="guide.preview.catalog-title">서명된 카탈로그와 Safe Mode</h4><p data-i18n="guide.preview.catalog"><strong>설정 → 플러그인 → 카탈로그</strong>에서 신뢰하는 카탈로그와 공개 서명 키를 설정하세요. Astera는 인덱스와 패키지를 확인하고 설치 전 승인을 요청합니다. 카탈로그에서 설치한 버전이 철회되면 그 플러그인을 끕니다. <strong>Safe Mode</strong>를 켜면 다시 끌 때까지 모든 플러그인의 실행과 화면 표시가 멈춥니다.</p></article>
-          <article id="preview-acp-workers"><h4 data-i18n="guide.preview.acp-title">외부 ACP 워커</h4><p data-i18n="guide.preview.acp"><strong>설정 → 에이전트 → 검토자</strong>에서 OpenCode처럼 Agent Client Protocol(ACP)을 지원하는 에이전트를 등록하고 새 Task 양식의 <strong>외부 에이전트</strong>에서 선택하세요. Astera나 사용자가 직접 배정하는 Run에서 에이전트는 Astera Sandbox 밖의 Run 폴더에서 작업합니다. 권한 확인을 켠 경우 Run 상세에서 답하세요. Task에 설정한 검사와 검토는 그대로 실행됩니다. 실패로 자동 수정이 필요한 경우 Astera가 진행 방법을 묻습니다.</p></article>
-        </div>
-        <p data-i18n="guide.preview.source">전체 기능과 수정 사항은 <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.6" target="_blank" rel="noopener noreferrer">Astera 1.5.6 릴리스 노트</a>에서 확인하세요.</p>
+        <p data-i18n="guide.preview.source">전체 변경 사항은 <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.7" target="_blank" rel="noopener noreferrer">Astera 1.5.7 릴리스 노트</a>에서, 작업 공간·검토자·플러그인 절에 있는 1.5.6 기능은 <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.6" target="_blank" rel="noopener noreferrer">1.5.6 릴리스 노트</a>에서 확인하세요.</p>
       </section>
 
       <section class="guide-section" id="faq" aria-labelledby="questions-title">
