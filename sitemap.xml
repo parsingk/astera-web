@@ -36,4 +36,15 @@
   <url><loc>https://astera.run/ko/alternatives/paseo/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://astera.run/ko/alternatives/conductor/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://astera.run/ko/alternatives/paradev/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://astera.run/plugins/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/ko/plugins/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/database-explorer/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/docker-explorer/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/gitlab-integration/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/http-client/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/jira-integration/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/mermaid-editor/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/playwright-testing/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/sonarqube-check/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://astera.run/plugins/@astera-app/trivy-check/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

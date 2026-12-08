@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "source": "https://parsingk.github.io/astera-plugins/index.json",
+  "official": true,
+  "sequence": 4,
+  "generatedAt": "2026-12-08T03:39:32.000Z",
+  "expires": "2027-03-08T03:39:32.000Z",
+  "indexSha256": "e2b0390e0f4831977d5e86c3f472f32bd06d87fca6421e11fb24c956989c8cd8",
+  "takenAt": "2026-12-08T03:40:37.149Z",
+  "words": {
+    "en": {
+      "trust": {
+        "trusted": {
+          "label": "Trusted code",
+          "meaning": "Plugins run trusted code on this machine: a plugin can do anything you can, and its permissions limit only what it asks Astera for."
+        },
+        "restricted-ui": {
+          "label": "Restricted UI",
+          "meaning": "This plugin only shows pages in Astera panels: it starts no program on this machine, and it reaches Astera only through the permissions it asks for."
+        },
+        "declarative": {
+          "label": "Themes only",
+          "meaning": "This plugin only adds themes: it runs no code and shows no page, and Astera applies its colours itself."
+        }
+      },
+      "permissions": {
+        "commands.register": "Add commands",
+        "files.read": "Read files you pick",
+        "files.write": "Save files you pick or name",
+        "panels.register": "Add panels",
+        "workspace.read": "Read the open project",
+        "jobs.read": "Read Jobs",
+        "network.request": "Make network requests you allow",
+        "runs.read": "Read runs",
+        "tasks.read": "Read tasks"
+      },
+      "categories": {
+        "development": "Development",
+        "agents": "Agents",
+        "devops": "DevOps",
+        "themes": "Themes",
+        "quality": "Quality"
+      },
+      "deprecated": {
+        "badge": "Not maintained",
+        "replacement": "{name} replaces it."
+      }
+    },
+    "ko": {
+      "trust": {
+        "trusted": {
+          "label": "신뢰된 코드",
+          "meaning": "플러그인은 이 컴퓨터에서 신뢰된 코드로 실행됩니다. 플러그인은 사용자가 할 수 있는 일을 모두 할 수 있고, 권한은 Astera 에 요청하는 것만 제한합니다."
+        },
+        "restricted-ui": {
+          "label": "제한된 UI",
+          "meaning": "이 플러그인은 Astera 패널 안에 페이지를 보여 줄 뿐입니다. 이 컴퓨터에서 프로그램을 실행하지 않고, Astera 에는 요청한 권한으로만 닿습니다."
+        },
+        "declarative": {
+          "label": "테마만",
+          "meaning": "이 플러그인은 테마만 더합니다. 코드를 실행하지 않고 페이지도 보여 주지 않으며, 색은 Astera 가 직접 적용합니다."
+        }
+      },
+      "permissions": {
+        "commands.register": "명령 추가",
+        "files.read": "고른 파일 읽기",
+        "files.write": "고르거나 이름 붙인 파일 저장",
+        "panels.register": "패널 추가",
+        "workspace.read": "열린 프로젝트 읽기",
+        "jobs.read": "Job 읽기",
+        "network.request": "허락한 주소로 네트워크 요청",
+        "runs.read": "Run 읽기",
+        "tasks.read": "Task 읽기"
+      },
+      "categories": {
+        "development": "개발",
+        "agents": "에이전트",
+        "devops": "DevOps",
+        "themes": "테마",
+        "quality": "품질"
+      },
+      "deprecated": {
+        "badge": "관리 중단",
+        "replacement": "대체 플러그인: {name}"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "id": "@astera-app/database-explorer",
+      "name": "Database Explorer",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "development",
+      "trustLevel": "trusted",
+      "official": true,
+      "description": "Browse MySQL, PostgreSQL and Redis from your own connection profiles, run statements in a read-only transaction, approve the writes you mean, and save a masked summary for an agent.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-database-explorer-v0.1.0/plugins/database-explorer",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-database-explorer-v0.1.0/plugins/database-explorer/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.1.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [
+          "commands.register",
+          "files.read",
+          "files.write",
+          "panels.register",
+          "workspace.read"
+        ],
+        "sha256": "2db5d001abd0346b8c636d8f9e32aed57f1fe969619e4204177b010aa660977e",
+        "sizeBytes": 1555467
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "files.read",
+            "files.write",
+            "panels.register",
+            "workspace.read"
+          ],
+          "sha256": "2db5d001abd0346b8c636d8f9e32aed57f1fe969619e4204177b010aa660977e",
+          "sizeBytes": 1555467
+        }
+      ]
+    },
+    {
+      "id": "@astera-app/docker-explorer",
+      "name": "Docker Explorer",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "devops",
+      "trustLevel": "trusted",
+      "official": true,
+      "description": "See this computer's Docker containers, images, Compose projects, logs and stats, and start, stop or restart them, or run Compose up and down, after you approve the exact command.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-docker-explorer-v0.1.0/plugins/docker-explorer",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-docker-explorer-v0.1.0/plugins/docker-explorer/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.1.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [
+          "commands.register",
+          "panels.register",
+          "workspace.read"
+        ],
+        "sha256": "e5d4227d91e22c25273fcce622aba88d2a2d368af536d79f0dd1dc9fad352ca9",
+        "sizeBytes": 63694
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "panels.register",
+            "workspace.read"
+          ],
+          "sha256": "e5d4227d91e22c25273fcce622aba88d2a2d368af536d79f0dd1dc9fad352ca9",
+          "sizeBytes": 63694
+        }
+      ]
+    },
+    {
+      "id": "@astera-app/gitlab-integration",
+      "name": "GitLab Integration",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "devops",
+      "trustLevel": "trusted",
+      "official": true,
+      "description": "Issues from gitlab.com or your own GitLab as Job proposals and a job source, a completion check on the pipeline GitLab ran for the Task's commit, and agent tools for issues, merge requests, pipelines and job logs.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-gitlab-integration-v0.1.0/plugins/gitlab-integration",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-gitlab-integration-v0.1.0/plugins/gitlab-integration/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.1.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [
+          "commands.register",
+          "jobs.read",
+          "network.request",
+          "panels.register",
+          "workspace.read"
+        ],
+        "sha256": "92629a7c6189742d78d6f4991c256d35bb9f36acded5d600ec3e35199975c583",
+        "sizeBytes": 56675
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "jobs.read",
+            "network.request",
+            "panels.register",
+            "workspace.read"
+          ],
+          "sha256": "92629a7c6189742d78d6f4991c256d35bb9f36acded5d600ec3e35199975c583",
+          "sizeBytes": 56675
+        }
+      ]
+    },
+    {
+      "id": "@astera-app/http-client",
+      "name": "HTTP API Client",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "development",
+      "trustLevel": "trusted",
+      "official": true,
+      "description": "Compose and send HTTP requests from Astera through its network broker, with environments, history and collections kept per project and credentials masked.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-http-client-v0.2.0/plugins/http-client",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-http-client-v0.2.0/plugins/http-client/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.2.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [
+          "commands.register",
+          "files.read",
+          "files.write",
+          "network.request",
+          "panels.register",
+          "workspace.read"
+        ],
+        "sha256": "44c3f72404072a8f3fc5625f53167880f1bcebd51b84b345dc35c4e449480088",
+        "sizeBytes": 72902
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "files.read",
+            "files.write",
+            "network.request",
+            "panels.register",
+            "workspace.read"
+          ],
+          "sha256": "44c3f72404072a8f3fc5625f53167880f1bcebd51b84b345dc35c4e449480088",
+          "sizeBytes": 72902
+        }
+      ]
+    },
+    {
+      "id": "@astera-app/jira-integration",
+      "name": "Jira Integration",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "development",
+      "trustLevel": "trusted",
+      "official": true,
+      "description": "Jira Cloud issues as Job proposals and a job source, a report back to the issue when a Job made from it ends, sent only when you press, and agent tools to read issues and to comment on or move one on your card.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-jira-integration-v0.1.0/plugins/jira-integration",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-jira-integration-v0.1.0/plugins/jira-integration/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.1.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [
+          "commands.register",
+          "jobs.read",
+          "runs.read",
+          "tasks.read",
+          "network.request",
+          "panels.register",
+          "workspace.read"
+        ],
+        "sha256": "64f9cc9bd89adfc1c5218aee8f1eb281e43151a7ca00b77d77939cd1d85dbd5a",
+        "sizeBytes": 65289
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "jobs.read",
+            "runs.read",
+            "tasks.read",
+            "network.request",
+            "panels.register",
+            "workspace.read"
+          ],
+          "sha256": "64f9cc9bd89adfc1c5218aee8f1eb281e43151a7ca00b77d77939cd1d85dbd5a",
+          "sizeBytes": 65289
+        }
+      ]
+    },
+    {
+      "id": "@astera-app/mermaid-editor",
+      "name": "Mermaid Editor",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "development",
+      "trustLevel": "restricted-ui",
+      "official": true,
+      "description": "Edit Mermaid diagrams in .mmd, .mermaid and Markdown files with a live preview, and export them as SVG.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-mermaid-editor-v0.2.0/plugins/mermaid-editor",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-mermaid-editor-v0.2.0/plugins/mermaid-editor/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.2.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [
+          "commands.register",
+          "files.read",
+          "files.write",
+          "panels.register"
+        ],
+        "sha256": "9495a53ffe35c14d96f5bc6184714549f7081ef7d3b3b9d157f5acdbb054ecdf",
+        "sizeBytes": 1649723
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "files.read",
+            "files.write",
+            "panels.register"
+          ],
+          "sha256": "9495a53ffe35c14d96f5bc6184714549f7081ef7d3b3b9d157f5acdbb054ecdf",
+          "sizeBytes": 1649723
+        },
+        {
+          "version": "0.1.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "files.read",
+            "files.write",
+            "panels.register"
+          ],
+          "sha256": "0fb5b69753a0cda2daa3fb3cd0661670c0331cd4c12fbc88e8128d09ee3dd344",
+          "sizeBytes": 1638991
+        }
+      ]
+    },
+    {
+      "id": "@astera-app/playwright-testing",
+      "name": "Playwright Testing",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "quality",
+      "trustLevel": "trusted",
+      "official": true,
+      "description": "List, run and read your project's own Playwright tests: results per test, screenshots and traces, the failed ones again, each run with its commit, and Chromium installed after you approve it.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-playwright-testing-v0.1.0/plugins/playwright-testing",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-playwright-testing-v0.1.0/plugins/playwright-testing/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.1.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [
+          "commands.register",
+          "panels.register",
+          "workspace.read"
+        ],
+        "sha256": "068c260170ab726a1c49649ff81956abc8f9c7e3861c37d2868c3abfb2493a13",
+        "sizeBytes": 67110
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "panels.register",
+            "workspace.read"
+          ],
+          "sha256": "068c260170ab726a1c49649ff81956abc8f9c7e3861c37d2868c3abfb2493a13",
+          "sizeBytes": 67110
+        }
+      ]
+    },
+    {
+      "id": "@astera-app/sonarqube-check",
+      "name": "SonarQube Quality Gate",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "quality",
+      "trustLevel": "trusted",
+      "official": true,
+      "description": "A completion check: a Task passes when SonarQube's quality gate passes for the analysis of the Task's commit.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-sonarqube-check-v0.1.0/plugins/sonarqube-check",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-sonarqube-check-v0.1.0/plugins/sonarqube-check/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.1.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [],
+        "sha256": "62f46c73a3d4ba91b374e3fa3e6bd8c45f42dc26e92bb6ad34b2d0c8c4f14493",
+        "sizeBytes": 16578
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [],
+          "sha256": "62f46c73a3d4ba91b374e3fa3e6bd8c45f42dc26e92bb6ad34b2d0c8c4f14493",
+          "sizeBytes": 16578
+        }
+      ]
+    },
+    {
+      "id": "@astera-app/trivy-check",
+      "name": "Trivy Security Scanner",
+      "publisher": {
+        "id": "astera",
+        "name": "Astera"
+      },
+      "category": "quality",
+      "trustLevel": "trusted",
+      "official": true,
+      "description": "A completion check that fails a Task only on the vulnerable dependencies it brought, scanned by your own Trivy against a database you update on a press, with ignore entries honoured only when justified and dated.",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/parsingk/Astera/tree/plugin-trivy-check-v0.1.0/plugins/trivy-check",
+      "docsUrl": "https://github.com/parsingk/Astera/blob/plugin-trivy-check-v0.1.0/plugins/trivy-check/README.md",
+      "tags": [],
+      "screenshots": [],
+      "latest": {
+        "version": "0.1.0",
+        "asteraRange": ">=1.5.7",
+        "permissions": [
+          "commands.register",
+          "panels.register",
+          "workspace.read"
+        ],
+        "sha256": "f57e99c9749d474e6b4ee30fb0fa382442acdd04b6669b9ccf2aad3b8b4eafa9",
+        "sizeBytes": 43425
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "asteraRange": ">=1.5.7",
+          "permissions": [
+            "commands.register",
+            "panels.register",
+            "workspace.read"
+          ],
+          "sha256": "f57e99c9749d474e6b4ee30fb0fa382442acdd04b6669b9ccf2aad3b8b4eafa9",
+          "sizeBytes": 43425
+        }
+      ]
+    }
+  ]
+}

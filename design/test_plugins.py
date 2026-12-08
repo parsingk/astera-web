@@ -230,6 +230,10 @@ class PluginBuildTests(unittest.TestCase):
         target = Path(tempfile.mkdtemp(prefix="astera-web-")) / "site"
         self.addCleanup(shutil.rmtree, target.parent, True)
         shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        # The repository holds the official catalog's snapshot and the pages built from it since 2026-12-08: the copy
+        # drops the snapshot and is built once without it, so each test starts from the site with no plugin page
+        shutil.rmtree(target / "content" / "plugins", ignore_errors=True)
+        self.build(target)
         if snapshot is not None:
             shutil.copytree(FIXTURE / "screenshots", target / "content" / "plugins" / "screenshots")
             (target / "content" / "plugins" / "snapshot.json").write_text(json.dumps(snapshot), encoding="utf-8")
@@ -253,10 +257,19 @@ class PluginBuildTests(unittest.TestCase):
         return problems, errors.getvalue()
 
     def test_without_a_snapshot_the_site_is_unchanged(self):
+        # With no snapshot the site is the one from before plugin pages: every page as the registry alone makes it, none
+        # linking the plugin pages, and none of them built. The repository's own pages follow its snapshot since
+        # 2026-12-08, which build_pages.py --check holds them to
         import build_pages
+        site = self.copy_site()
         for name, content in build_pages.outputs(build_pages.load_registry()).items():
             with self.subTest(file=name):
-                self.assertEqual((ROOT / name).read_text(encoding="utf-8"), content)
+                text = (site / name).read_text(encoding="utf-8")
+                self.assertEqual(text, content)
+                self.assertNotIn('href="/plugins/"', text)
+                self.assertNotIn('href="/ko/plugins/"', text)
+        self.assertFalse((site / "plugins").exists())
+        self.assertFalse((site / "ko" / "plugins").exists())
 
     def test_with_the_fixture_snapshot_the_built_site_validates(self):
         snapshot = fixture()
