@@ -105,10 +105,11 @@
           <a href="#optional" data-i18n="guide.common.31">Optional features</a>
           <p data-i18n="guide.common.28">Make it your workspace</p>
           <a href="#workspace" data-i18n="guide.common.29">Files, previews &amp; worktrees</a>
+          <a href="#git" lang="en">Git</a>
           <a href="#kubernetes" lang="en">Kubernetes</a>
           <a href="#creative-hub" lang="en">Creative Hub</a>
           <a href="#preferences" data-i18n="guide.common.30">Settings &amp; updates</a>
-          <a href="#development-preview" data-i18n="preview.title">New in Astera 1.5.8</a>
+          <a href="#development-preview" data-i18n="preview.title">New in Astera 1.5.9</a>
           <a href="#faq" data-i18n="guide.common.32">Questions &amp; shortcuts</a>
         </nav>
       </details>
@@ -148,11 +149,12 @@
           <a href="#plugins"><span data-i18n="guide.plugins.find">Connect notifications and tools through plugins</span><span data-i18n="guide.plugins.nav">Plugins</span></a>
           <a href="#sdk"><span data-i18n="guide.sdk.find">Build a script, bot, or dashboard on Astera</span><span lang="en">SDK &amp; events <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#remote-runtime"><span data-i18n="guide.remote.find">Run work on another computer</span><span lang="en">Remote Runtime <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
+          <a href="#git"><span data-i18n="guide.git.find">Commit, branch, and rebase beside your agents</span><span lang="en">Git <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#kubernetes"><span data-i18n="guide.kube.find">Check and change a Kubernetes cluster</span><span lang="en">Kubernetes <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#creative-hub"><span data-i18n="guide.creative.find">Choose a Higgsfield account for creative work</span><span lang="en">Creative Hub <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#host"><span data-i18n="guide.host.find">Return to live sessions after an app restart</span><span>Astera Host <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#how-it-works"><span data-i18n="guide.overview.53">Understand what changed and why</span><span>How It Works <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
-          <a href="#development-preview"><span data-i18n="preview.title">New in Astera 1.5.8</span><span data-i18n="preview.label">Public release</span></a>
+          <a href="#development-preview"><span data-i18n="preview.title">New in Astera 1.5.9</span><span data-i18n="preview.label">Public release</span></a>
         </div>
       </section>
 
@@ -691,6 +693,30 @@ astera --runtime RUNTIME_ID runs follow --id RUN_ID --human</code></pre>
         </div>
       </section>
 
+      <section class="guide-section" id="git" aria-labelledby="git-title">
+        <div class="guide-section-heading"><h2 id="git-title" lang="en">Git. Your repository, beside the agents working in it.</h2></div>
+        <p data-i18n="guide.git.intro">The Git panel shows your project’s repository and changes it with the git installed on this computer. When git is found, a <strong>Git</strong> button sits on the left rail. The panel, its status bar item, and open diffs follow an agent’s edits, commits, and fetches as they happen.</p>
+        <ol class="guide-instructions">
+          <li data-i18n="guide.git.open">Press <strong>Git</strong> on the left rail, or open the <strong>Git</strong> tab of the bottom panel. The sidebar holds the file status, branches, tags, remotes, stashes, and submodules, and the graph shows the commits of <strong>All branches</strong> or the <strong>Current branch</strong>. Other repositories open from the picker with <strong>Open another repository…</strong> and stay on its list.</li>
+          <li data-i18n="guide.git.read">Select a commit for its details and changed files, and click a file to open its diff as a tab in the work area, <strong>Unified</strong> or <strong>Side by side</strong>. The status bar shows the branch, how far it is ahead of and behind its upstream, and how many changes are uncommitted.</li>
+          <li data-i18n="guide.git.stage">The staged, unstaged, and conflicted files are listed apart. Stage, unstage, or discard whole files there, or a single hunk or the lines you pick in a diff tab. Discarding asks first, and untracked files go to the trash.</li>
+          <li data-i18n="guide.git.commit">Write a message in the commit box and press <strong>Commit</strong>, or <strong>Ctrl/Cmd + Enter</strong>. <strong>Amend last commit</strong> warns when that commit is already pushed, and <strong>Push right after the commit</strong> pushes as soon as it is made.</li>
+        </ol>
+        <div class="guide-note" data-i18n="guide.git.agents"><strong>Agents in the same folder are named.</strong> When an agent session is open or working in the folder, a bar names it, with <strong>Open session</strong>. Every question before a change to the files in the work tree, such as switching branches, pulling, or stashing, names it again.</div>
+        <div class="guide-feature-list">
+          <article id="git-sync"><h3 data-i18n="guide.git.sync-title">Fetch, Pull, and Push</h3><p data-i18n="guide.git.sync">The toolbar fetches, pulls (merging or rebasing), and pushes, and shows how many commits the branch is behind and ahead. A forced push uses force-with-lease and asks first. A rejected push says to pull before pushing again.</p></article>
+          <article id="git-branches"><h3 data-i18n="guide.git.branches-title">Branches and tags</h3><p data-i18n="guide.git.branches">Create, rename, delete, and push branches and tags from the toolbar, the sidebar, and the graph’s rows, where <strong>New branch here…</strong> and <strong>New tag here…</strong> start from that commit. Double-click a branch to check it out. A tag with a message is annotated; left empty, it is lightweight.</p></article>
+          <article id="git-merge"><h3 data-i18n="guide.git.merge-title">Merge, rebase, cherry-pick, revert, and reset</h3><p data-i18n="guide.git.merge">Start them from the toolbar or the menus of the graph and the sidebar. Reset offers Soft, Mixed, and Hard, and Hard lists the uncommitted changes it throws away. While one is in progress, a bar shows how far it has got, with <strong>Continue</strong>, <strong>Skip</strong>, and <strong>Abort</strong>. Each conflicted file has <strong>Take mine</strong>, <strong>Take the other</strong>, <strong>Open in editor</strong>, and <strong>Mark resolved</strong>; taking a side asks first when the file looks edited by hand.</p></article>
+          <article id="git-stashes"><h3 data-i18n="guide.git.stash-title">Stashes</h3><p data-i18n="guide.git.stash"><strong>Stash</strong> on the toolbar puts the uncommitted changes aside with a message, keeping the staged ones or taking the untracked files too if you choose. The sidebar lists each stash with what it holds and the commit it was made on; apply or delete it from its menu. When a checkout is refused over uncommitted changes, <strong>Stash and switch</strong> does both.</p></article>
+          <article id="git-history"><h3 data-i18n="guide.git.history-title">Search, file history, and compare</h3><p data-i18n="guide.git.history">Search commits by message, author, or hash. <strong>Include content</strong> also finds the commits that added or removed the text, which can take a while. <strong>File history</strong> in a file’s menu follows it across renames. Hold Ctrl/Cmd and click two commits to see what changed between them, each file opening as a diff tab.</p></article>
+          <article id="git-blame"><h3 data-i18n="guide.git.blame-title">Blame</h3><p data-i18n="guide.git.blame"><strong>Blame</strong> in a file’s menu opens its blame as a tab, for the work tree or at a commit, with one entry per run of lines from the same commit. Click a line to select its commit in the Git panel. Blame is not shown for binary files or files over 1 MiB.</p></article>
+          <article id="git-interactive-rebase"><h3 data-i18n="guide.git.irebase-title">Interactive rebase</h3><p data-i18n="guide.git.irebase"><strong>Interactive rebase of later commits…</strong> on a history row lists the commits above it. Drag them into a new order and choose, for each, to keep it, edit its message, meld it into the one before, or drop it. The dialog says when commits already pushed will change and need a forced push. It takes up to 200 commits, with no merge commits among them, on a branch that is checked out.</p></article>
+          <article id="git-remotes"><h3 data-i18n="guide.git.remotes-title">Remotes and submodules</h3><p data-i18n="guide.git.remotes">Add, rename, and remove remotes, and fetch a single remote from its menu. Submodules show in the sidebar, marked when they are not initialized, sit at another commit, or are conflicted. Initialize and update them, or open one in the panel as a repository of its own.</p></article>
+          <article id="git-flow"><h3 data-i18n="guide.git.flow-title">Git-flow</h3><p data-i18n="guide.git.flow">The <strong>Git-flow</strong> button sets up the branch names a repository uses, starts a feature, release, or hotfix branch, and finishes it: a feature merges into the development branch, and a release or a hotfix into both the production and development branches, with a tag. A finish that stops on conflicts resumes from the same menu with <strong>Resume finish</strong> once they are resolved.</p></article>
+        </div>
+        <p class="guide-small" data-i18n="guide.git.errors">When git refuses, the panel says why and what to do: another git process holds <code>index.lock</code>, git has no name and email set for commits, or a repository on a network drive cannot be reached. If the repository changed in the meantime, nothing is done and the view is read again.</p>
+      </section>
+
       <section class="guide-section" id="kubernetes" aria-labelledby="kubernetes-title">
         <div class="guide-section-heading"><h2 id="kubernetes-title" lang="en">Kubernetes. Your manifests and the cluster, side by side.</h2></div>
         <p data-i18n="guide.kube.intro">Astera recognizes Kubernetes manifests and Kustomize files in your project and marks them with the Kubernetes icon. It works through your own <code>kubectl</code> and kubeconfig contexts. Choosing a cluster or namespace never changes your kubeconfig; only <strong>Set … as the kubeconfig current context</strong> in the cluster picker does. Helm charts are not supported yet.</p>
@@ -743,17 +769,17 @@ astera higgsfield use --account ACCOUNT_ID</code></pre>
       </section>
 
       <section class="guide-section" id="development-preview" aria-labelledby="preview-title">
-        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">New in Astera 1.5.8</h2></div>
-        <p class="guide-note" data-i18n="preview.status">Get the Astera 1.5.8 installer from <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.8" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
-        <div class="guide-note" data-i18n="guide.new158.mac"><strong>Updating a Mac from 1.5.7?</strong> In 1.5.7, <strong>Install</strong> for a downloaded update hides the window instead of quitting, so the update does not go in. Once 1.5.8 has downloaded, quit Astera with <strong>Cmd + Q</strong>: the update goes in as it quits, and the next start is 1.5.8.</div>
-        <h3 class="cli-step-title" id="preview-plugins" data-i18n="guide.new158.title">Plugins, easier to find and arrange</h3>
+        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">New in Astera 1.5.9</h2></div>
+        <p class="guide-note" data-i18n="preview.status">Get the Astera 1.5.9 installer from <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.9" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
+        <div class="guide-note" data-i18n="guide.new159.mac"><strong>Updating a Mac from 1.5.7?</strong> In 1.5.7, <strong>Install</strong> for a downloaded update hides the window instead of quitting, so the update does not go in. Once 1.5.9 has downloaded, quit Astera with <strong>Cmd + Q</strong>: the update goes in as it quits, and the next start is 1.5.9.</div>
+        <h3 class="cli-step-title" id="preview-git" data-i18n="guide.new159.title">A Git panel beside your agents</h3>
         <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.new158.tabs-title">Settings → Plugins in four tabs</h4><p data-i18n="guide.new158.tabs"><strong>Installed</strong> lists each plugin in a row with its status and an on switch, <strong>Catalog</strong> shows cards of one size with the official plugins first, and <strong>Left rail</strong> and <strong>Advanced</strong> hold the rest. See <a href="#plugins">Plugins</a>.</p></article>
-          <article><h4 data-i18n="guide.new158.rail-title">Choose the plugins on the left rail</h4><p data-i18n="guide.new158.rail">Pick which plugin views get a rail button and drag them into order, there or on the rail itself. The rest open from <strong>More plugins</strong>. See <a href="#plugin-panels">panels</a>.</p></article>
-          <article><h4 data-i18n="guide.new158.icons-title">Plugin icons</h4><p data-i18n="guide.new158.icons">A plugin’s rail button, panel tabs, and catalog card wear the icon it names, and each official plugin names its own. See <a href="#plugin-panels">panels</a>.</p></article>
-          <article><h4 data-i18n="guide.new158.details-title">A plugin’s details in a dialog</h4><p data-i18n="guide.new158.details">Press a catalog card to read the plugin’s overview, permissions, verification, and changelog, copy its addresses, and install it from the same dialog. See <a href="#plugins">Plugins</a>.</p></article>
+          <article><h4 data-i18n="guide.new159.panel-title">Your repository in one panel</h4><p data-i18n="guide.new159.panel">The commit graph, the selected commit’s files, and the changes to commit sit together and follow an agent’s edits, commits, and fetches as they happen. A bar names the agent session in the folder. See <a href="#git">Git</a>.</p></article>
+          <article><h4 data-i18n="guide.new159.commit-title">Stage, commit, and push</h4><p data-i18n="guide.new159.commit">Stage a file, a hunk, or the lines you pick, commit or amend, then fetch, pull, and push from the toolbar. See <a href="#git">Git</a>.</p></article>
+          <article><h4 data-i18n="guide.new159.branches-title">Branches, merges, and rebases</h4><p data-i18n="guide.new159.branches">Work with branches, tags, stashes, remotes, submodules, and Git-flow. Merge, rebase, cherry-pick, revert, or reset, and resolve conflicts file by file. See <a href="#git-merge">merges and rebases</a>.</p></article>
+          <article><h4 data-i18n="guide.new159.history-title">History and blame</h4><p data-i18n="guide.new159.history">Search commits, follow a file across renames, compare two commits, read a file’s blame, and reorder or meld commits in an interactive rebase. See <a href="#git-history">history</a>.</p></article>
         </div>
-        <p data-i18n="guide.preview.source">See the <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.8" target="_blank" rel="noopener noreferrer">Astera 1.5.8 release notes</a> for every change, and the <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.7" target="_blank" rel="noopener noreferrer">1.5.7 release notes</a> for the official plugins and the plugin features now described in Plugins, Job sources, and completion checks.</p>
+        <p data-i18n="guide.preview.source">See the <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.9" target="_blank" rel="noopener noreferrer">Astera 1.5.9 release notes</a> for every change, and the <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.8" target="_blank" rel="noopener noreferrer">1.5.8 release notes</a> for the plugin settings, left rail, and icons now described in Plugins.</p>
       </section>
 
       <section class="guide-section" id="faq" aria-labelledby="questions-title">

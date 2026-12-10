@@ -105,10 +105,11 @@
           <a href="#optional" data-i18n="guide.common.31">선택 기능</a>
           <p data-i18n="guide.common.28">나만의 작업 공간</p>
           <a href="#workspace" data-i18n="guide.common.29">파일·미리보기·워크트리</a>
+          <a href="#git" lang="en">Git</a>
           <a href="#kubernetes" lang="en">Kubernetes</a>
           <a href="#creative-hub" lang="en">Creative Hub</a>
           <a href="#preferences" data-i18n="guide.common.30">설정과 업데이트</a>
-          <a href="#development-preview" data-i18n="preview.title">Astera 1.5.8의 새 기능</a>
+          <a href="#development-preview" data-i18n="preview.title">Astera 1.5.9의 새 기능</a>
           <a href="#faq" data-i18n="guide.common.32">질문과 단축키</a>
         </nav>
       </details>
@@ -148,11 +149,12 @@
           <a href="#plugins"><span data-i18n="guide.plugins.find">플러그인으로 알림과 외부 도구 연결하기</span><span data-i18n="guide.plugins.nav">플러그인</span></a>
           <a href="#sdk"><span data-i18n="guide.sdk.find">Astera를 사용하는 스크립트·봇·대시보드 만들기</span><span lang="en">SDK &amp; events <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#remote-runtime"><span data-i18n="guide.remote.find">다른 컴퓨터에서 작업 실행하기</span><span lang="en">Remote Runtime <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
+          <a href="#git"><span data-i18n="guide.git.find">에이전트 작업을 보며 커밋·브랜치·리베이스 다루기</span><span lang="en">Git <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#kubernetes"><span data-i18n="guide.kube.find">Kubernetes 클러스터 확인하고 바꾸기</span><span lang="en">Kubernetes <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#creative-hub"><span data-i18n="guide.creative.find">창작 작업에 사용할 Higgsfield 계정 고르기</span><span lang="en">Creative Hub <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#host"><span data-i18n="guide.host.find">앱을 다시 열어 실행 중인 세션에 돌아오기</span><span>Astera Host <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
           <a href="#how-it-works"><span data-i18n="guide.overview.53">무엇이 왜 바뀌었는지 이해하기</span><span>How It Works <svg class="icon small"><use href="#i-arrow"/></svg></span></a>
-          <a href="#development-preview"><span data-i18n="preview.title">Astera 1.5.8의 새 기능</span><span data-i18n="preview.label">공개 릴리스</span></a>
+          <a href="#development-preview"><span data-i18n="preview.title">Astera 1.5.9의 새 기능</span><span data-i18n="preview.label">공개 릴리스</span></a>
         </div>
       </section>
 
@@ -691,6 +693,30 @@ astera --runtime RUNTIME_ID runs follow --id RUN_ID --human</code></pre>
         </div>
       </section>
 
+      <section class="guide-section" id="git" aria-labelledby="git-title">
+        <div class="guide-section-heading"><h2 id="git-title" lang="en">Git. Your repository, beside the agents working in it.</h2></div>
+        <p data-i18n="guide.git.intro">Git 패널은 프로젝트의 저장소를 보여 주고, 이 컴퓨터에 설치된 git으로 저장소를 바꿉니다. git이 있으면 왼쪽 레일에 <strong>Git</strong> 버튼이 생깁니다. 패널과 상태 표시줄 항목, 열어 둔 diff는 에이전트가 파일을 고치고, 커밋하고, 원격에서 받아 오는 대로 바로 따라갑니다.</p>
+        <ol class="guide-instructions">
+          <li data-i18n="guide.git.open">왼쪽 레일의 <strong>Git</strong>을 누르거나 하단 패널의 <strong>Git</strong> 탭을 여세요. 사이드바에는 파일 상태, 브랜치, 태그, 원격, Stash, 서브모듈이 있고, 그래프는 <strong>모든 브랜치</strong>나 <strong>현재 브랜치</strong>의 커밋을 보여 줍니다. 다른 저장소는 저장소 선택 메뉴의 <strong>다른 저장소 열기…</strong>로 열며, 한 번 연 저장소는 그 목록에 남습니다.</li>
+          <li data-i18n="guide.git.read">커밋을 고르면 세부 정보와 바뀐 파일이 나오고, 파일을 누르면 작업 영역에 diff 탭이 열립니다. diff는 <strong>한 줄 보기</strong>나 <strong>나란히 보기</strong>로 볼 수 있습니다. 상태 표시줄에는 브랜치, upstream보다 앞서거나 뒤처진 커밋 수, 커밋하지 않은 변경 수가 나옵니다.</li>
+          <li data-i18n="guide.git.stage">스테이징된 파일, 스테이징 안 된 파일, 충돌 난 파일이 따로 나옵니다. 거기서 파일 단위로 스테이징하거나, 스테이징에서 빼거나, 변경을 버릴 수 있고, diff 탭에서는 hunk 하나나 고른 줄만 다룰 수 있습니다. 버리기 전에는 먼저 묻고, 추적하지 않는 파일은 휴지통으로 옮깁니다.</li>
+          <li data-i18n="guide.git.commit">커밋 메시지를 쓰고 <strong>커밋</strong>이나 <strong>Ctrl/Cmd + Enter</strong>를 누르세요. <strong>마지막 커밋 수정</strong>은 그 커밋이 이미 푸시됐으면 경고하고, <strong>커밋 후 바로 push</strong>를 켜면 커밋하자마자 푸시합니다.</li>
+        </ol>
+        <div class="guide-note" data-i18n="guide.git.agents"><strong>같은 폴더의 에이전트를 알려 줍니다.</strong> 에이전트 세션이 이 폴더에 열려 있거나 일하는 중이면 막대에 그 세션 이름과 <strong>세션 열기</strong>가 나옵니다. 브랜치 전환, Pull, Stash처럼 작업 트리의 파일을 바꾸기 전에 묻는 질문에도 그 세션 이름이 다시 나옵니다.</div>
+        <div class="guide-feature-list">
+          <article id="git-sync"><h3 data-i18n="guide.git.sync-title">Fetch, Pull, Push</h3><p data-i18n="guide.git.sync">툴바의 <strong>Fetch</strong>, <strong>Pull</strong>(병합 또는 리베이스), <strong>Push</strong>로 원격과 커밋을 주고받으며, 브랜치가 몇 커밋 뒤처지고 앞서 있는지 보여 줍니다. 강제 푸시는 force-with-lease를 쓰며 먼저 묻습니다. 푸시가 거절되면 Pull로 받아 합친 뒤 다시 푸시하라고 알려 줍니다.</p></article>
+          <article id="git-branches"><h3 data-i18n="guide.git.branches-title">브랜치와 태그</h3><p data-i18n="guide.git.branches">브랜치와 태그는 툴바, 사이드바, 그래프의 줄에서 만들고, 이름을 바꾸고, 지우고, 푸시합니다. 그래프의 줄에서 <strong>여기서 브랜치 만들기…</strong>나 <strong>여기에 태그 만들기…</strong>를 고르면 그 커밋에서 시작합니다. 브랜치를 두 번 클릭하면 그 브랜치로 전환합니다. 태그에 메시지를 쓰면 주석 태그, 비워 두면 가벼운 태그가 됩니다.</p></article>
+          <article id="git-merge"><h3 data-i18n="guide.git.merge-title">병합, 리베이스, 체리픽, 되돌리기, 리셋</h3><p data-i18n="guide.git.merge">툴바나 그래프·사이드바의 메뉴에서 시작합니다. 리셋은 Soft, Mixed, Hard 중에서 고르며, Hard는 버려질 커밋하지 않은 변경을 먼저 보여 줍니다. 작업이 진행되는 동안에는 막대에 진행 상황과 <strong>계속</strong>, <strong>건너뛰기</strong>, <strong>중단</strong>이 나옵니다. 충돌 난 파일마다 <strong>내 것으로</strong>, <strong>저쪽 것으로</strong>, <strong>편집기로 열기</strong>, <strong>해결됨으로 표시</strong>가 있고, 손으로 고친 것으로 보이는 파일은 한쪽을 고르기 전에 먼저 묻습니다.</p></article>
+          <article id="git-stashes"><h3 data-i18n="guide.git.stash-title">Stash</h3><p data-i18n="guide.git.stash">툴바의 <strong>Stash</strong>는 커밋하지 않은 변경을 메시지와 함께 따로 넣어 둡니다. 원하면 스테이징된 변경은 그대로 두거나, 추적하지 않는 파일까지 함께 넣을 수 있습니다. 사이드바에는 Stash마다 담긴 내용과 만들 때의 커밋이 나오고, 메뉴에서 적용하거나 지울 수 있습니다. 커밋하지 않은 변경 때문에 브랜치 전환이 거절되면 <strong>Stash 하고 전환</strong>으로 두 가지를 한 번에 합니다.</p></article>
+          <article id="git-history"><h3 data-i18n="guide.git.history-title">검색, 파일 기록, 비교</h3><p data-i18n="guide.git.history">커밋을 메시지, 작성자, 해시로 찾으세요. <strong>내용 포함</strong>을 켜면 그 글자를 넣거나 뺀 커밋도 찾으며, 시간이 걸릴 수 있습니다. 파일 메뉴의 <strong>파일 기록</strong>은 파일 이름이 바뀌어도 기록을 이어서 보여 줍니다. Ctrl/Cmd를 누른 채 커밋 두 개를 누르면 둘 사이에 바뀐 것이 나오고, 파일마다 diff 탭으로 열립니다.</p></article>
+          <article id="git-blame"><h3 data-i18n="guide.git.blame-title">Blame</h3><p data-i18n="guide.git.blame">파일 메뉴의 <strong>Blame</strong>은 작업 트리나 특정 커밋 기준의 blame을 탭으로 엽니다. 같은 커밋에서 온 줄이 이어지면 한 항목으로 묶어 보여 주고, 줄을 누르면 Git 패널에서 그 커밋이 선택됩니다. 이진 파일과 1 MiB가 넘는 파일은 blame을 보여 주지 않습니다.</p></article>
+          <article id="git-interactive-rebase"><h3 data-i18n="guide.git.irebase-title">대화형 리베이스</h3><p data-i18n="guide.git.irebase">기록의 줄에서 <strong>이후 커밋 대화형 리베이스…</strong>를 고르면 그 위의 커밋이 나열됩니다. 끌어서 순서를 바꾸고, 커밋마다 그대로 둘지, 메시지를 고칠지, 앞 커밋에 합칠지, 뺄지 고르세요. 이미 푸시한 커밋이 바뀌어 강제 푸시가 필요하면 대화 상자에서 알려 줍니다. 브랜치에 있을 때만 쓸 수 있고, 커밋은 200개까지이며 병합 커밋이 섞여 있으면 안 됩니다.</p></article>
+          <article id="git-remotes"><h3 data-i18n="guide.git.remotes-title">원격과 서브모듈</h3><p data-i18n="guide.git.remotes">원격을 추가하고, 이름을 바꾸고, 지울 수 있으며, 원격 메뉴에서 그 원격만 fetch할 수도 있습니다. 서브모듈은 사이드바에 나오고, 초기화되지 않았거나 다른 커밋에 있거나 충돌이 났으면 표시가 붙습니다. 서브모듈은 초기화하고 업데이트하거나, 패널에서 별도 저장소로 열 수 있습니다.</p></article>
+          <article id="git-flow"><h3 data-i18n="guide.git.flow-title">Git-flow</h3><p data-i18n="guide.git.flow"><strong>Git-flow</strong> 버튼으로 저장소에서 쓸 브랜치 이름을 정하고, 기능·릴리스·핫픽스 브랜치를 시작하고 마칩니다. 기능은 개발 브랜치에 병합하고, 릴리스와 핫픽스는 제품 브랜치와 개발 브랜치에 모두 병합하며 태그를 답니다. 마치다가 충돌로 멈추면 충돌을 해결한 뒤 같은 메뉴의 <strong>마치기 이어가기</strong>로 끝냅니다.</p></article>
+        </div>
+        <p class="guide-small" data-i18n="guide.git.errors">git이 거절하면 패널이 이유와 할 일을 알려 줍니다. 다른 git 작업이 <code>index.lock</code>을 잡고 있을 때, 커밋에 쓸 이름과 이메일이 git에 설정되지 않았을 때, 네트워크 드라이브의 저장소에 닿지 않을 때가 그렇습니다. 그사이 저장소가 바뀌었으면 아무것도 하지 않고 화면을 다시 읽습니다.</p>
+      </section>
+
       <section class="guide-section" id="kubernetes" aria-labelledby="kubernetes-title">
         <div class="guide-section-heading"><h2 id="kubernetes-title" lang="en">Kubernetes. Your manifests and the cluster, side by side.</h2></div>
         <p data-i18n="guide.kube.intro">Astera는 프로젝트의 Kubernetes 매니페스트와 Kustomize 파일을 알아보고 Kubernetes 아이콘으로 표시합니다. 설치된 <code>kubectl</code>과 kubeconfig 컨텍스트를 그대로 사용합니다. 클러스터나 네임스페이스를 골라도 kubeconfig는 바뀌지 않으며 클러스터 선택 메뉴의 <strong>… 를 kubeconfig 현재 컨텍스트로 설정</strong>만 kubeconfig를 바꿉니다. Helm 차트는 아직 지원하지 않습니다.</p>
@@ -743,17 +769,17 @@ astera higgsfield use --account ACCOUNT_ID</code></pre>
       </section>
 
       <section class="guide-section" id="development-preview" aria-labelledby="preview-title">
-        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">Astera 1.5.8의 새 기능</h2></div>
-        <p class="guide-note" data-i18n="preview.status"><a href="https://github.com/parsingk/Astera/releases/tag/v1.5.8" target="_blank" rel="noopener noreferrer">GitHub 릴리스</a>에서 Astera 1.5.8 설치 파일을 받을 수 있습니다.</p>
-        <div class="guide-note" data-i18n="guide.new158.mac"><strong>Mac에서 1.5.7을 쓰고 있다면 읽어 주세요.</strong> 1.5.7에서는 내려받은 업데이트의 <strong>설치</strong>를 누르면 Astera가 끝나지 않고 창만 숨겨져서 업데이트가 들어가지 않습니다. 1.5.8을 내려받은 뒤 <strong>Cmd + Q</strong>로 Astera를 끝내세요. 끝나면서 업데이트가 설치되고, 다음에 열면 1.5.8입니다.</div>
-        <h3 class="cli-step-title" id="preview-plugins" data-i18n="guide.new158.title">찾고 정리하기 쉬워진 플러그인</h3>
+        <div class="guide-section-heading"><h2 id="preview-title" data-i18n="preview.title">Astera 1.5.9의 새 기능</h2></div>
+        <p class="guide-note" data-i18n="preview.status"><a href="https://github.com/parsingk/Astera/releases/tag/v1.5.9" target="_blank" rel="noopener noreferrer">GitHub 릴리스</a>에서 Astera 1.5.9 설치 파일을 받을 수 있습니다.</p>
+        <div class="guide-note" data-i18n="guide.new159.mac"><strong>Mac에서 1.5.7을 쓰고 있다면 읽어 주세요.</strong> 1.5.7에서는 내려받은 업데이트의 <strong>설치</strong>를 누르면 Astera가 끝나지 않고 창만 숨겨져서 업데이트가 들어가지 않습니다. 1.5.9를 내려받은 뒤 <strong>Cmd + Q</strong>로 Astera를 끝내세요. 끝나면서 업데이트가 설치되고, 다음에 열면 1.5.9입니다.</div>
+        <h3 class="cli-step-title" id="preview-git" data-i18n="guide.new159.title">에이전트 작업과 나란히 보는 Git 패널</h3>
         <div class="guide-feature-list">
-          <article><h4 data-i18n="guide.new158.tabs-title">탭 네 개로 나뉜 설정 → 플러그인</h4><p data-i18n="guide.new158.tabs"><strong>설치됨</strong>에는 플러그인이 상태와 켜기 스위치와 함께 한 줄씩 나오고, <strong>카탈로그</strong>에는 공식 플러그인부터 같은 크기의 카드가 나오며, 나머지는 <strong>왼쪽 레일</strong>과 <strong>고급</strong>에 있습니다. <a href="#plugins">플러그인</a>을 보세요.</p></article>
-          <article><h4 data-i18n="guide.new158.rail-title">왼쪽 레일에 둘 플러그인 고르기</h4><p data-i18n="guide.new158.rail">레일 버튼을 둘 플러그인 보기를 고르고, 설정이나 레일에서 끌어 순서를 정합니다. 나머지는 <strong>플러그인 더 보기</strong>에서 엽니다. <a href="#plugin-panels">패널</a>을 보세요.</p></article>
-          <article><h4 data-i18n="guide.new158.icons-title">플러그인 아이콘</h4><p data-i18n="guide.new158.icons">플러그인이 정한 아이콘이 레일 버튼, 패널 탭, 카탈로그 카드에 붙고, 공식 플러그인은 저마다 자기 아이콘을 정했습니다. <a href="#plugin-panels">패널</a>을 보세요.</p></article>
-          <article><h4 data-i18n="guide.new158.details-title">대화 상자로 보는 플러그인 세부 정보</h4><p data-i18n="guide.new158.details">카탈로그 카드를 누르면 플러그인의 개요, 권한, 검증, 변경 기록을 읽고, 주소를 복사하고, 같은 대화 상자에서 설치할 수 있습니다. <a href="#plugins">플러그인</a>을 보세요.</p></article>
+          <article><h4 data-i18n="guide.new159.panel-title">패널 하나에 모인 저장소</h4><p data-i18n="guide.new159.panel">커밋 그래프, 고른 커밋의 파일, 커밋할 변경이 한곳에 모이고, 에이전트가 파일을 고치고, 커밋하고, 원격에서 받아 오는 대로 바로 따라갑니다. 폴더에서 일하는 에이전트 세션은 막대에 이름이 나옵니다. <a href="#git">Git</a>을 보세요.</p></article>
+          <article><h4 data-i18n="guide.new159.commit-title">스테이징, 커밋, 푸시</h4><p data-i18n="guide.new159.commit">파일, hunk, 고른 줄 단위로 스테이징하고, 커밋하거나 마지막 커밋을 고친 뒤, 툴바에서 Fetch, Pull, Push를 합니다. <a href="#git">Git</a>을 보세요.</p></article>
+          <article><h4 data-i18n="guide.new159.branches-title">브랜치, 병합, 리베이스</h4><p data-i18n="guide.new159.branches">브랜치, 태그, Stash, 원격, 서브모듈, Git-flow를 다룹니다. 병합, 리베이스, 체리픽, 되돌리기, 리셋을 하고 충돌은 파일마다 해결합니다. <a href="#git-merge">병합과 리베이스</a>를 보세요.</p></article>
+          <article><h4 data-i18n="guide.new159.history-title">기록과 blame</h4><p data-i18n="guide.new159.history">커밋을 찾고, 이름이 바뀐 파일의 기록을 이어 보고, 두 커밋을 비교하고, 파일의 blame을 읽고, 대화형 리베이스로 커밋 순서를 바꾸거나 합칩니다. <a href="#git-history">기록</a>을 보세요.</p></article>
         </div>
-        <p data-i18n="guide.preview.source">전체 변경 사항은 <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.8" target="_blank" rel="noopener noreferrer">Astera 1.5.8 릴리스 노트</a>에서, 지금 플러그인·Job 소스·완료 검사 절에 있는 공식 플러그인과 플러그인 기능은 <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.7" target="_blank" rel="noopener noreferrer">1.5.7 릴리스 노트</a>에서 확인하세요.</p>
+        <p data-i18n="guide.preview.source">전체 변경 사항은 <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.9" target="_blank" rel="noopener noreferrer">Astera 1.5.9 릴리스 노트</a>에서, 지금 플러그인 절에 있는 플러그인 설정·왼쪽 레일·아이콘은 <a href="https://github.com/parsingk/Astera/releases/tag/v1.5.8" target="_blank" rel="noopener noreferrer">1.5.8 릴리스 노트</a>에서 확인하세요.</p>
       </section>
 
       <section class="guide-section" id="faq" aria-labelledby="questions-title">

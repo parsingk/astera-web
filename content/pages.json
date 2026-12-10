@@ -162,19 +162,19 @@
       "body": "content/en/features.html",
       "related": [],
       "socialImageAlt": "Astera logo with the tagline “Build beyond the stars” on a starry background",
-      "lastContentModified": "2026-12-08",
-      "lastVerified": "2026-12-08",
-      "verifiedVersion": "1.5.8",
+      "lastContentModified": "2026-12-10",
+      "lastVerified": "2026-12-10",
+      "verifiedVersion": "1.5.9",
       "evidence": [
         {
           "url": "https://astera.run/guide.html",
-          "claim": "Released feature list matches the guide for Astera 1.5.8",
-          "checkedAt": "2026-12-08"
+          "claim": "Released feature list matches the guide for Astera 1.5.9",
+          "checkedAt": "2026-12-10"
         },
         {
-          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.8",
-          "claim": "Astera 1.5.8 puts Settings › Plugins in four tabs, lets the person choose and order the plugins on the left rail, gives plugins icons, and opens a catalog plugin’s details in a dialog",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.9",
+          "claim": "Astera 1.5.9 adds a Git panel that follows agents’ changes, stages by file, hunk or line, commits, fetches, pulls and pushes, and handles branches, tags, stashes, merges, rebases and conflicts, blame, interactive rebase, remotes, submodules and Git-flow",
+          "checkedAt": "2026-12-10"
         }
       ]
     },
@@ -963,19 +963,19 @@
       "body": "content/ko/features.html",
       "related": [],
       "socialImageAlt": "별이 빛나는 배경 위의 Astera 로고와 “Build beyond the stars” 문구",
-      "lastContentModified": "2026-12-08",
-      "lastVerified": "2026-12-08",
-      "verifiedVersion": "1.5.8",
+      "lastContentModified": "2026-12-10",
+      "lastVerified": "2026-12-10",
+      "verifiedVersion": "1.5.9",
       "evidence": [
         {
           "url": "https://astera.run/guide.html",
-          "claim": "Released feature list matches the guide for Astera 1.5.8",
-          "checkedAt": "2026-12-08"
+          "claim": "Released feature list matches the guide for Astera 1.5.9",
+          "checkedAt": "2026-12-10"
         },
         {
-          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.8",
-          "claim": "Astera 1.5.8 puts Settings › Plugins in four tabs, lets the person choose and order the plugins on the left rail, gives plugins icons, and opens a catalog plugin’s details in a dialog",
-          "checkedAt": "2026-12-08"
+          "url": "https://github.com/parsingk/Astera/releases/tag/v1.5.9",
+          "claim": "Astera 1.5.9 adds a Git panel that follows agents’ changes, stages by file, hunk or line, commits, fetches, pulls and pushes, and handles branches, tags, stashes, merges, rebases and conflicts, blame, interactive rebase, remotes, submodules and Git-flow",
+          "checkedAt": "2026-12-10"
         }
       ]
     },
