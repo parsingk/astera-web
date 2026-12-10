@@ -8,7 +8,7 @@
       "status": "published",
       "translationGroup": "home",
       "navLabel": "Home",
-      "lastContentModified": "2026-11-30"
+      "lastContentModified": "2026-12-10"
     },
     {
       "id": "guide",
@@ -18,7 +18,7 @@
       "status": "published",
       "translationGroup": "guide",
       "navLabel": "Guide",
-      "lastContentModified": "2026-11-30"
+      "lastContentModified": "2026-12-10"
     },
     {
       "id": "home-ko",
@@ -28,7 +28,7 @@
       "status": "published",
       "translationGroup": "home",
       "navLabel": "홈",
-      "lastContentModified": "2026-11-30"
+      "lastContentModified": "2026-12-10"
     },
     {
       "id": "guide-ko",
@@ -38,7 +38,7 @@
       "status": "published",
       "translationGroup": "guide",
       "navLabel": "사용 가이드",
-      "lastContentModified": "2026-11-30"
+      "lastContentModified": "2026-12-10"
     },
     {
       "id": "not-found",
